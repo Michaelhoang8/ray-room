@@ -12,6 +12,8 @@ ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 't
           '/benchmark-worker.js': ('benchmark-worker.js', 'text/javascript')}
 for scene in ('knot', 'arch', 'stack', 'field'):
     ASSETS[f'/assets/{scene}.png'] = (f'assets/{scene}.png', 'image/png')
+for name in ('DMSans.ttf', 'CormorantGaramond.ttf', 'CormorantGaramond-Italic.ttf'):
+    ASSETS[f'/assets/fonts/{name}'] = (f'assets/fonts/{name}', 'font/ttf')
 
 
 class Handler(BaseHTTPRequestHandler):

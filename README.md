@@ -2,6 +2,8 @@
 
 A local CPU rendering studio with progressive path tracing, original triangle sculptures, area lights, material and camera controls, and exact-output BVH comparisons. JavaScript / Web Workers / Python.
 
+Dark charcoal/copper interface with locally bundled DM Sans and Cormorant Garamond. Rendered scene illumination is independent of the interface theme.
+
 ![Completed Trefoil render in the running studio](docs/screenshots/render.jpg)
 
 ## Run

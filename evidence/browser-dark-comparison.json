@@ -1,0 +1,97 @@
+{
+  "format": "ray-room/comparison-v1",
+  "equal": true,
+  "results": [
+    {
+      "config": {
+        "scene": "knot",
+        "material": "cobalt",
+        "width": 32,
+        "height": 24,
+        "samples": 2,
+        "bounces": 5,
+        "azimuth": 24,
+        "elevation": 16,
+        "distance": 8.6,
+        "exposure": 0,
+        "lightSize": 3.5,
+        "lightPower": 9,
+        "seed": 41,
+        "acceleration": "sah",
+        "mode": "beauty"
+      },
+      "stats": {
+        "primaryRays": 1536,
+        "tracedRays": 3337,
+        "shadowRays": 1618,
+        "primitiveTests": 12594,
+        "boxTests": 68527,
+        "milliseconds": 67.30000001192093,
+        "buildMs": 46.10000002384186
+      },
+      "linear_sha256": "3a9b23d2844d2ac7446619df4ef15de2e618f86a0bfa31f0c59aaa1ab4c1c547",
+      "rgba_sha256": "bbb45e154d2c022a7cacbd0787d8d1087febb2b30f0889e9c307eda88ab1776a"
+    },
+    {
+      "config": {
+        "scene": "knot",
+        "material": "cobalt",
+        "width": 32,
+        "height": 24,
+        "samples": 2,
+        "bounces": 5,
+        "azimuth": 24,
+        "elevation": 16,
+        "distance": 8.6,
+        "exposure": 0,
+        "lightSize": 3.5,
+        "lightPower": 9,
+        "seed": 41,
+        "acceleration": "median",
+        "mode": "beauty"
+      },
+      "stats": {
+        "primaryRays": 1536,
+        "tracedRays": 3337,
+        "shadowRays": 1618,
+        "primitiveTests": 18801,
+        "boxTests": 83315,
+        "milliseconds": 23.19999998807907,
+        "buildMs": 5
+      },
+      "linear_sha256": "3a9b23d2844d2ac7446619df4ef15de2e618f86a0bfa31f0c59aaa1ab4c1c547",
+      "rgba_sha256": "bbb45e154d2c022a7cacbd0787d8d1087febb2b30f0889e9c307eda88ab1776a"
+    },
+    {
+      "config": {
+        "scene": "knot",
+        "material": "cobalt",
+        "width": 32,
+        "height": 24,
+        "samples": 2,
+        "bounces": 5,
+        "azimuth": 24,
+        "elevation": 16,
+        "distance": 8.6,
+        "exposure": 0,
+        "lightSize": 3.5,
+        "lightPower": 9,
+        "seed": 41,
+        "acceleration": "brute",
+        "mode": "beauty"
+      },
+      "stats": {
+        "primaryRays": 1536,
+        "tracedRays": 3337,
+        "shadowRays": 1618,
+        "primitiveTests": 11416320,
+        "boxTests": 0,
+        "milliseconds": 876,
+        "buildMs": 0
+      },
+      "linear_sha256": "3a9b23d2844d2ac7446619df4ef15de2e618f86a0bfa31f0c59aaa1ab4c1c547",
+      "rgba_sha256": "bbb45e154d2c022a7cacbd0787d8d1087febb2b30f0889e9c307eda88ab1776a"
+    }
+  ],
+  "limitation": "One small-frame measurement per method; not a representative hardware benchmark. Time includes BVH build."
+}

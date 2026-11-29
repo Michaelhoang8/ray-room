@@ -1,23 +1,92 @@
 {
   "reviewed_on": "2026-11-29",
-  "method": "Root CUA interaction; export validation repeated independently with Pillow and SHA-256.",
-  "actual_downloaded_png_dimensions": [
-    640,
-    480
-  ],
-  "actual_downloaded_png_rgba_sha256": "0eb87461b78bedf4ff8b6ce6094fa68dedda0a1c7cb9cc51be067f69744abdc3",
-  "report_matches_downloaded_pixels": true,
-  "comparison_hashes_match": true,
-  "observed_checks": [
-    "Copper and cobalt completed 16-sample renders",
-    "Camera/light controls opened",
-    "Pixel inspector: 320,240; sRGB 150/144/131",
-    "Actual PNG/report/comparison downloads",
-    "Stopped at 6/16; partial retained and exports disabled",
-    "390px viewport, 375px document width; no horizontal overflow",
-    "Balance completed 16 samples in 21.05 seconds",
-    "No browser log errors observed"
-  ],
-  "automated_browser_runner": "Configured in CI; not executed locally. Delayed-file import race tests remain CI checks.",
-  "recording": "No local video retained; CI runner is configured to record its actual browser session."
+  "method": "Actual parent CUA dark-theme recaptures; unchanged engine source separately hash-verified.",
+  "current_dark_capture_observations": {
+    "copper_trefoil": {
+      "pixels": [
+        640,
+        480
+      ],
+      "samples": 16,
+      "seconds": 31.11
+    },
+    "cobalt_trefoil": {
+      "samples": 16,
+      "seconds": 32.74
+    },
+    "camera": "Opened settings; camera/light configuration preserved",
+    "cancellation": {
+      "stopped_samples": 7,
+      "target_samples": 16,
+      "partial_retained": true,
+      "completed_exports_disabled": true
+    },
+    "mobile": {
+      "requested_viewport": [
+        390,
+        844
+      ],
+      "document_width": 375,
+      "horizontal_scroll": 0,
+      "scene": "cobalt Balance",
+      "samples": 16,
+      "seconds": 21.94
+    },
+    "loaded_fonts": [
+      "DM Sans",
+      "Cormorant Garamond"
+    ],
+    "browser_errors_or_warnings": [],
+    "desktop_viewports": {
+      "render_materials_cancelled": [
+        1280,
+        720
+      ],
+      "camera_diagnostics": [
+        1440,
+        1000
+      ]
+    },
+    "capture_correction": "Replaced three full-page screenshot API artifacts with verified viewport captures. This was a screenshot-renderer artifact, not an observed app layout failure."
+  },
+  "current_dark_comparison": {
+    "file": "evidence/browser-dark-comparison.json",
+    "equal_linear_and_display_hashes": true,
+    "measurements": [
+      {
+        "method": "sah",
+        "milliseconds": 67.30000001192093,
+        "primitive_tests": 12594
+      },
+      {
+        "method": "median",
+        "milliseconds": 23.19999998807907,
+        "primitive_tests": 18801
+      },
+      {
+        "method": "brute",
+        "milliseconds": 876,
+        "primitive_tests": 11416320
+      }
+    ]
+  },
+  "earlier_light_theme_evidence": {
+    "review": "evidence/browser-light-review.json",
+    "image": "evidence/browser-export.png",
+    "report": "evidence/browser-render-report.json",
+    "comparison": "evidence/browser-comparison.json",
+    "scope": "Retained actual earlier downloads and pixel inspection. Engine/radiance unchanged; these downloads were not newly captured during the dark-theme review."
+  },
+  "earlier_hosted_ci": {
+    "commit": "0193ee8e6614297c389c49f77256e246de197d52",
+    "run": "https://github.com/Michaelhoang8/ray-room/actions/runs/46296222045",
+    "result": "success reported in parent publication ledger",
+    "recording": "Actual browser recording/screenshots retained by that workflow artifact; this run predates the dark-theme change."
+  },
+  "current_theme_ci": "Authored checks include dark scheme/local fonts; hosted execution pending publication. No local Playwright execution.",
+  "limits": [
+    "Viewport emulation, not physical-device testing.",
+    "No new local recording; prior CI video represents earlier interface.",
+    "Single observed browser timings are not stable hardware benchmarks."
+  ]
 }

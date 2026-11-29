@@ -13,7 +13,10 @@ class StaticServerTests(unittest.TestCase):
         try:
             for path, expected in [('/', 200), ('/worker.js', 200), ('/core.js', 200),
                                    ('/studio.js', 200), ('/geometry.js', 200), ('/benchmark-worker.js', 200),
-                                   ('/assets/knot.png', 200), ('/assets/../run.py', 404),
+                                   ('/assets/knot.png', 200), ('/assets/fonts/DMSans.ttf', 200),
+                                   ('/assets/fonts/CormorantGaramond.ttf', 200),
+                                   ('/assets/fonts/CormorantGaramond-Italic.ttf', 200),
+                                   ('/assets/../run.py', 404),
                                    ('/assets/%2e%2e/run.py', 404), ('/.git/config', 404), ('/../run.py', 404)]:
                 connection = HTTPConnection(*server.server_address, timeout=3)
                 connection.request('GET', path)
@@ -23,6 +26,8 @@ class StaticServerTests(unittest.TestCase):
                 self.assertIn("connect-src 'none'", response.headers['Content-Security-Policy'])
                 if path == '/assets/knot.png':
                     self.assertEqual(response.headers['Content-Type'], 'image/png')
+                if path.endswith('.ttf'):
+                    self.assertEqual(response.headers['Content-Type'], 'font/ttf')
                 connection.close()
             connection = HTTPConnection(*server.server_address, timeout=3)
             connection.request('HEAD', '/')

@@ -1,0 +1,23 @@
+{
+  "reviewed_on": "2026-11-29",
+  "method": "Root CUA interaction; export validation repeated independently with Pillow and SHA-256.",
+  "actual_downloaded_png_dimensions": [
+    640,
+    480
+  ],
+  "actual_downloaded_png_rgba_sha256": "0eb87461b78bedf4ff8b6ce6094fa68dedda0a1c7cb9cc51be067f69744abdc3",
+  "report_matches_downloaded_pixels": true,
+  "comparison_hashes_match": true,
+  "observed_checks": [
+    "Copper and cobalt completed 16-sample renders",
+    "Camera/light controls opened",
+    "Pixel inspector: 320,240; sRGB 150/144/131",
+    "Actual PNG/report/comparison downloads",
+    "Stopped at 6/16; partial retained and exports disabled",
+    "390px viewport, 375px document width; no horizontal overflow",
+    "Balance completed 16 samples in 21.05 seconds",
+    "No browser log errors observed"
+  ],
+  "automated_browser_runner": "Configured in CI; not executed locally. Delayed-file import race tests remain CI checks.",
+  "recording": "No local video retained; CI runner is configured to record its actual browser session."
+}

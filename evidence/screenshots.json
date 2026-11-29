@@ -6,21 +6,21 @@
       "path": "docs/screenshots/render.jpg",
       "dimensions": [
         1265,
-        889
+        712
       ],
-      "bytes": 58682,
-      "sha256": "2d8aa4ae293b81a0a639d0acf4e4d29080ada82ca99bd748ef7c47bdd3ac06a5",
-      "description": "Actual CUA browser screenshot: completed 640x480 copper Trefoil, 16 samples, 29.81 seconds.",
+      "bytes": 47128,
+      "sha256": "2c65d163053cc58fa4415489510ac3d8409c32b0dfeaa08d8686f3af438ed0e7",
+      "description": "Actual CUA browser screenshot: completed 640x480 copper Trefoil, 16 samples, 31.11 seconds.",
       "edited": false
     },
     {
       "path": "docs/screenshots/camera.jpg",
       "dimensions": [
-        1265,
-        889
+        1425,
+        990
       ],
-      "bytes": 53389,
-      "sha256": "44d84b1e2df7328f38b248e66eea1b612ebac683eac034062f0d53c540ec0be1",
+      "bytes": 54130,
+      "sha256": "3644f461fc0c07e6772a30f17ba1c75d74b671cb9cc007bd9707a0bef27b60e1",
       "description": "Actual CUA browser screenshot: camera, area-light and render settings dialog.",
       "edited": false
     },
@@ -28,21 +28,21 @@
       "path": "docs/screenshots/materials.jpg",
       "dimensions": [
         1265,
-        889
+        712
       ],
-      "bytes": 59977,
-      "sha256": "24713160900825542546a63e888eb851bf1d101a66a8ca3231ce20a0b6a91bb0",
-      "description": "Actual CUA browser screenshot: completed cobalt Trefoil, 16 samples, 30.06 seconds.",
+      "bytes": 48055,
+      "sha256": "c26b9847c8cc65d1175b618e60f474d3d1e75dd7eef4c9789ec698bef58fed9a",
+      "description": "Actual CUA browser screenshot: completed cobalt Trefoil, 16 samples, 32.74 seconds.",
       "edited": false
     },
     {
       "path": "docs/screenshots/diagnostics.jpg",
       "dimensions": [
-        1265,
-        889
+        1425,
+        990
       ],
-      "bytes": 57926,
-      "sha256": "5da82335bba165f70ca5790d68f389b287f6fa501037509926e295d7d3b4b708",
+      "bytes": 58988,
+      "sha256": "0c4d80509f4d9aa48b0aaea18ec8821442d12cfce6e91da102e7af17092cedc3",
       "description": "Actual CUA browser screenshot: measured SAH/median/brute comparison and exact-output verdict.",
       "edited": false
     },
@@ -50,11 +50,11 @@
       "path": "docs/screenshots/cancelled.jpg",
       "dimensions": [
         1265,
-        889
+        712
       ],
-      "bytes": 75754,
-      "sha256": "4ca01082c6ec32bea503ff317f2e082772f0edab79e15b1b84889b338f11e0ea",
-      "description": "Actual CUA browser screenshot: stopped partial frame at six of sixteen samples; completed exports disabled.",
+      "bytes": 51464,
+      "sha256": "c4c62b5bd08c5a788edd73158ced523a9426dd867f132e52186bc86a543cbcb1",
+      "description": "Actual CUA browser screenshot: stopped partial frame at seven of sixteen samples; completed exports disabled.",
       "edited": false
     },
     {
@@ -63,8 +63,8 @@
         375,
         812
       ],
-      "bytes": 30107,
-      "sha256": "551ced88dfe23ca0a5d3939221cd3f8ef0d2f65797403f6548f6075b7b253781",
+      "bytes": 30613,
+      "sha256": "aece48b44d4b7259197246f523fa88c58c74a2e11ba2a0b8ac2db99f7d5c1dd3",
       "description": "Actual CUA browser screenshot: completed cobalt Balance at a 390px mobile-sized viewport; no physical device claim.",
       "edited": false
     }

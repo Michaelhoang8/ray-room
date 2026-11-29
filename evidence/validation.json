@@ -36,12 +36,12 @@
       "scope": "Browser test source compilation only; not execution"
     }
   ],
-  "browser_status": "Root CUA interactive review and six actual screenshots passed. PNG pixels independently match the downloaded report hash. Automated Chromium regression is configured in CI and has not been executed locally.",
+  "browser_status": "Parent CUA dark-theme desktop/mobile recaptures passed; six current JPEGs plus new exact-output comparison. Earlier PNG/report and successful hosted CI remain explicitly labeled as prior light-theme evidence. Current theme hosted CI pending publication; no local Playwright.",
   "peer_review": {
     "reviewer": "analytics_engineering",
     "scope": "Read-only geometry/transport/worker lifecycle review",
     "finding": "Pending async import was not fenced by explicit Render or Stop",
-    "resolution": "invalidate() advances importRevision; controlled delayed File.text CI regressions added. Root CUA covered normal interactions/cancellation; delayed-import automation remains pending CI."
+    "resolution": "invalidate() advances importRevision; controlled delayed File.text CI regressions added. Parent CUA covered normal interactions/cancellation. Earlier hosted CI run46296222045 passed; new theme checks await publication."
   },
   "limitations": [
     "Finite-depth CPU renderer, approximate palette materials and bounded fixed geometric tolerances",

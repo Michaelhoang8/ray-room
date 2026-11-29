@@ -124,7 +124,7 @@ function render() {
   document.body.dataset.state = 'rendering';
   canvas.width = config.width;
   canvas.height = config.height;
-  context.fillStyle = '#c9bdab';
+  context.fillStyle = '#201c19';
   context.fillRect(0, 0, canvas.width, canvas.height);
   $('progress').value = 0;
   $('cancel').disabled = false;
@@ -378,7 +378,7 @@ function inspectPixel() {
   if (!completed || $('inspect').getAttribute('aria-pressed') !== 'true') return;
   const { x, y } = inspectPoint,
     zoom = $('pixel-zoom').getContext('2d');
-  zoom.fillStyle = '#c9bdab';
+  zoom.fillStyle = '#201c19';
   zoom.fillRect(0, 0, 90, 90);
   zoom.imageSmoothingEnabled = false;
   zoom.drawImage(canvas, x - 4, y - 4, 9, 9, 0, 0, 90, 90);

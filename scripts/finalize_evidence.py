@@ -8,11 +8,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 descriptions = {
-    'render.jpg': 'Actual CUA browser screenshot: completed 640x480 copper Trefoil, 16 samples, 29.81 seconds.',
+    'render.jpg': 'Actual CUA browser screenshot: completed 640x480 copper Trefoil, 16 samples, 31.11 seconds.',
     'camera.jpg': 'Actual CUA browser screenshot: camera, area-light and render settings dialog.',
-    'materials.jpg': 'Actual CUA browser screenshot: completed cobalt Trefoil, 16 samples, 30.06 seconds.',
+    'materials.jpg': 'Actual CUA browser screenshot: completed cobalt Trefoil, 16 samples, 32.74 seconds.',
     'diagnostics.jpg': 'Actual CUA browser screenshot: measured SAH/median/brute comparison and exact-output verdict.',
-    'cancelled.jpg': 'Actual CUA browser screenshot: stopped partial frame at six of sixteen samples; completed exports disabled.',
+    'cancelled.jpg': 'Actual CUA browser screenshot: stopped partial frame at seven of sixteen samples; completed exports disabled.',
     'mobile.jpg': 'Actual CUA browser screenshot: completed cobalt Balance at a 390px mobile-sized viewport; no physical device claim.',
 }
 screenshots = []
@@ -37,22 +37,17 @@ comparison = json.loads((ROOT / 'evidence/browser-comparison.json').read_text(en
 assert comparison['equal'] and len(comparison['results']) == 3
 assert len({item['linear_sha256'] for item in comparison['results']}) == 1
 assert len({item['rgba_sha256'] for item in comparison['results']}) == 1
-qa = {'reviewed_on': '2026-11-29', 'method': 'Root CUA interaction; export validation repeated independently with Pillow and SHA-256.',
-      'actual_downloaded_png_dimensions': [report['config']['width'], report['config']['height']],
-      'actual_downloaded_png_rgba_sha256': pixel_hash, 'report_matches_downloaded_pixels': True,
-      'comparison_hashes_match': True,
-      'observed_checks': ['Copper and cobalt completed 16-sample renders', 'Camera/light controls opened',
-                         'Pixel inspector: 320,240; sRGB 150/144/131', 'Actual PNG/report/comparison downloads',
-                         'Stopped at 6/16; partial retained and exports disabled',
-                         '390px viewport, 375px document width; no horizontal overflow',
-                         'Balance completed 16 samples in 21.05 seconds', 'No browser log errors observed'],
-      'automated_browser_runner': 'Configured in CI; not executed locally. Delayed-file import race tests remain CI checks.',
-      'recording': 'No local video retained; CI runner is configured to record its actual browser session.'}
-(ROOT / 'evidence/browser-review.json').write_text(json.dumps(qa, indent=2) + '\n', encoding='utf-8', newline='\n')
+# Review observations are authored from actual CUA results, never reconstructed from screenshots.
+qa = json.loads((ROOT / 'evidence/browser-review.json').read_text(encoding='utf-8'))
+dark_comparison = json.loads((ROOT / 'evidence/browser-dark-comparison.json').read_text(encoding='utf-8'))
+assert dark_comparison['equal'] and len(dark_comparison['results']) == 3
+assert len({item['linear_sha256'] for item in dark_comparison['results']}) == 1
+assert len({item['rgba_sha256'] for item in dark_comparison['results']}) == 1
+assert qa['current_dark_comparison']['equal_linear_and_display_hashes']
 validation_path = ROOT / 'evidence/validation.json'
 validation = json.loads(validation_path.read_text(encoding='utf-8'))
-validation['browser_status'] = 'Root CUA interactive review and six actual screenshots passed. PNG pixels independently match the downloaded report hash. Automated Chromium regression is configured in CI and has not been executed locally.'
-validation['peer_review']['resolution'] = 'invalidate() advances importRevision; controlled delayed File.text CI regressions added. Root CUA covered normal interactions/cancellation; delayed-import automation remains pending CI.'
+validation['browser_status'] = 'Parent CUA dark-theme desktop/mobile recaptures passed; six current JPEGs plus new exact-output comparison. Earlier PNG/report and successful hosted CI remain explicitly labeled as prior light-theme evidence. Current theme hosted CI pending publication; no local Playwright.'
+validation['peer_review']['resolution'] = 'invalidate() advances importRevision; controlled delayed File.text CI regressions added. Parent CUA covered normal interactions/cancellation. Earlier hosted CI run46296222045 passed; new theme checks await publication.'
 validation['browser_review'] = 'evidence/browser-review.json'
 validation_path.write_text(json.dumps(validation, indent=2) + '\n', encoding='utf-8', newline='\n')
 
@@ -63,7 +58,7 @@ for path in sorted(ROOT.rglob('*')):
         continue
     raw = path.read_bytes()
     # Git stores repository text with LF; binary evidence remains byte-exact.
-    is_binary = path.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webm', '.mp4'}
+    is_binary = path.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webm', '.mp4', '.ttf'} or path.name.endswith('-OFL.txt')
     payload = raw if is_binary else raw.replace(b'\r\n', b'\n')
     inventory.append({'path': relative.as_posix(), 'bytes': len(payload),
                       'hash_encoding': 'original bytes' if is_binary else 'UTF-8 text with LF newlines',

@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-11-29T20:19:44.582504+00:00",
+  "scope": "Dark interface and locally bundled font compliance. Mathematical/rendering engines unchanged from published HEAD.",
+  "executed_checks": [
+    {
+      "command": "npm test",
+      "passed": true,
+      "tests": 21
+    },
+    {
+      "command": "npm run check",
+      "passed": true
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_server.py",
+      "passed": true,
+      "tests": 1
+    }
+  ],
+  "unchanged_engine_sha256_lf": {
+    "core.js": "06d044a2b72b911b992b1518c73df486c75f1e2cdf978d1bdbd3a4516867ab90",
+    "geometry.js": "75b636d71828768a9fa8d68378766ee83367813fe79a645d70ad73e6c68bbb17",
+    "studio.js": "886a13b69cf851276afff806774688ddc159eaf71b49ad9a48b17fb1e11c1bed",
+    "worker.js": "fa43212e552f5d614ee1eccd102ee40089fcec3a64b13432d2ce7a3bcb60ecef",
+    "benchmark-worker.js": "6cd044e7f7c9a1f52755604e704c3846d91e89f99fc655ae96cf88d7bc717e24"
+  },
+  "browser_review": "Passed actual parent CUA six-state dark-theme review; evidence/browser-review.json"
+}

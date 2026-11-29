@@ -1,0 +1,37 @@
+[
+  {
+    "file": "assets/fonts/CormorantGaramond.ttf",
+    "source": "https://api.github.com/repos/google/fonts/git/blobs/d992a83ce525c330fad3a19087746bcb2dc038ee",
+    "git_blob": "d992a83ce525c330fad3a19087746bcb2dc038ee",
+    "bytes": 1195560,
+    "sha256": "b20b7d9626dd956b2c5e558692ad328b1f19e3275e2782db4fa07670d83f35e0"
+  },
+  {
+    "file": "assets/fonts/CormorantGaramond-Italic.ttf",
+    "source": "https://api.github.com/repos/google/fonts/git/blobs/0d914e7663b7a1429d06ec60a5c5bb026031a2ef",
+    "git_blob": "0d914e7663b7a1429d06ec60a5c5bb026031a2ef",
+    "bytes": 715644,
+    "sha256": "0f48ea6abb2084537854f7174c470991a463b13036309e3b50a81511611c530d"
+  },
+  {
+    "file": "assets/fonts/cormorantgaramond-OFL.txt",
+    "source": "https://api.github.com/repos/google/fonts/git/blobs/507d70f4565352dbfcf2dfc9b42eb092b57c0be8",
+    "git_blob": "507d70f4565352dbfcf2dfc9b42eb092b57c0be8",
+    "bytes": 4387,
+    "sha256": "60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956"
+  },
+  {
+    "file": "assets/fonts/DMSans.ttf",
+    "source": "https://api.github.com/repos/google/fonts/git/blobs/c672f98060af9b2c85fca704ebd5ad9a8717c1df",
+    "git_blob": "c672f98060af9b2c85fca704ebd5ad9a8717c1df",
+    "bytes": 240164,
+    "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d"
+  },
+  {
+    "file": "assets/fonts/dmsans-OFL.txt",
+    "source": "https://api.github.com/repos/google/fonts/git/blobs/4430b85ac62998e2edb914360f9ebdfe43f4deaa",
+    "git_blob": "4430b85ac62998e2edb914360f9ebdfe43f4deaa",
+    "bytes": 4482,
+    "sha256": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1"
+  }
+]
