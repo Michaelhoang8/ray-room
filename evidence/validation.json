@@ -1,0 +1,52 @@
+{
+  "validated_at": "2026-11-29T18:17:47.442889+00:00",
+  "executed_locally": [
+    {
+      "command": "node --test",
+      "passed": true,
+      "tests": 21,
+      "scope": "9 preserved Whitted tests; 10 new geometry/transport/config tests; 2 real worker-module transport tests using Node worker_threads"
+    },
+    {
+      "command": "npm run check",
+      "passed": true,
+      "scope": "All six application JS modules parse"
+    },
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "passed": true,
+      "tests": 1,
+      "scope": "Expanded loopback HTTP asset/HEAD/Host/traversal contract"
+    },
+    {
+      "command": "node scripts/oracle-fixture.mjs && python scripts/oracle.py",
+      "passed": true,
+      "rays": 1600,
+      "methods_per_ray": 3,
+      "direct_light_samples": 100000
+    },
+    {
+      "command": "node scripts/benchmark.mjs",
+      "passed": true,
+      "scope": "Two scenes, three methods, warmup plus three repetitions; separately seeded convergence on two scenes"
+    },
+    {
+      "command": "python -m py_compile scripts/verify_browser.py",
+      "passed": true,
+      "scope": "Browser test source compilation only; not execution"
+    }
+  ],
+  "browser_status": "Root CUA interactive review and six actual screenshots passed. PNG pixels independently match the downloaded report hash. Automated Chromium regression is configured in CI and has not been executed locally.",
+  "peer_review": {
+    "reviewer": "analytics_engineering",
+    "scope": "Read-only geometry/transport/worker lifecycle review",
+    "finding": "Pending async import was not fenced by explicit Render or Stop",
+    "resolution": "invalidate() advances importRevision; controlled delayed File.text CI regressions added. Root CUA covered normal interactions/cancellation; delayed-import automation remains pending CI."
+  },
+  "limitations": [
+    "Finite-depth CPU renderer, approximate palette materials and bounded fixed geometric tolerances",
+    "Independent oracle covers geometric hits and direct lighting, not complete indirect radiometric correctness",
+    "No GPU/C++/Unreal/AAA implementation claim"
+  ],
+  "browser_review": "evidence/browser-review.json"
+}

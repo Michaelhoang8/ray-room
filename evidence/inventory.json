@@ -1,0 +1,317 @@
+{
+  "generated_at": "2026-11-29T18:36:37.398331+00:00",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 59,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "f6dbe773444a1a179655ba064ad6228407c4f3d7d9e68ad05db1cf3c69ab3314"
+    },
+    {
+      "path": ".github/workflows/test.yml",
+      "bytes": 1594,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "6b0bad85dcfc7ac545819536149f99ee6518ad8426d6fd1564a21f6e51ef6def"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 47,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "8d966dd244407fe435f8f3c81bb6c871c491b4cd95287e225572fc1e588001a3"
+    },
+    {
+      "path": ".prettierrc.json",
+      "bytes": 47,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "4927fe80046372da124fd1400d74eaf7e2d8fa4a19e5c81abeed3827d3ac11ed"
+    },
+    {
+      "path": "app.js",
+      "bytes": 15564,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "dd39226f0401ecd107d6fa923fd33d3cc911480c52e7f41d38352352e584f271"
+    },
+    {
+      "path": "assets/arch.png",
+      "bytes": 52002,
+      "hash_encoding": "original bytes",
+      "sha256": "9389cdd7d007e59d02994738e98ee4140f4c9997614f3e10900bb36001d4d330"
+    },
+    {
+      "path": "assets/field.png",
+      "bytes": 65497,
+      "hash_encoding": "original bytes",
+      "sha256": "d96377dc5d82edf3730a1203f71947d7954805f1f0f70d1ab346a0f352a06d3f"
+    },
+    {
+      "path": "assets/knot.png",
+      "bytes": 57724,
+      "hash_encoding": "original bytes",
+      "sha256": "a7bdf7f675db4561f04aebe2219c62025bce2453cc7d82fa270f484d0c20f7ae"
+    },
+    {
+      "path": "assets/stack.png",
+      "bytes": 47972,
+      "hash_encoding": "original bytes",
+      "sha256": "6dc7a1acb3cf813fc2b5b115ff5c89385ef69b6da735dd227455b7b779e606b7"
+    },
+    {
+      "path": "benchmark-worker.js",
+      "bytes": 1777,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "6cd044e7f7c9a1f52755604e704c3846d91e89f99fc655ae96cf88d7bc717e24"
+    },
+    {
+      "path": "core.js",
+      "bytes": 11201,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "06d044a2b72b911b992b1518c73df486c75f1e2cdf978d1bdbd3a4516867ab90"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 5107,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "960446cf04da659c37f0df780e51e9f0aa93fa06a39617c37e578508bc847921"
+    },
+    {
+      "path": "docs/INTERVIEW.md",
+      "bytes": 3261,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "a3337d8395d2839fd07881e5a52b82212e25e5290320d10ac5a7000a1fb0214e"
+    },
+    {
+      "path": "docs/job-source.json",
+      "bytes": 1626,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "6d72e9738716cbb3777cc2164f99bbff5a37b2594ef6bd5d994639252c8383d9"
+    },
+    {
+      "path": "docs/PROVENANCE.md",
+      "bytes": 2751,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "a5191e013322ee0684aa4d3ef93ead8f2939352b66a8097caeae213db4fcde15"
+    },
+    {
+      "path": "docs/RUNBOOK.md",
+      "bytes": 2648,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "9b2884858badafe1a332463e696bc3f60feac74eeccdf6b7143a3f16615394fb"
+    },
+    {
+      "path": "docs/screenshots/camera.jpg",
+      "bytes": 53389,
+      "hash_encoding": "original bytes",
+      "sha256": "44d84b1e2df7328f38b248e66eea1b612ebac683eac034062f0d53c540ec0be1"
+    },
+    {
+      "path": "docs/screenshots/cancelled.jpg",
+      "bytes": 75754,
+      "hash_encoding": "original bytes",
+      "sha256": "4ca01082c6ec32bea503ff317f2e082772f0edab79e15b1b84889b338f11e0ea"
+    },
+    {
+      "path": "docs/screenshots/diagnostics.jpg",
+      "bytes": 57926,
+      "hash_encoding": "original bytes",
+      "sha256": "5da82335bba165f70ca5790d68f389b287f6fa501037509926e295d7d3b4b708"
+    },
+    {
+      "path": "docs/screenshots/materials.jpg",
+      "bytes": 59977,
+      "hash_encoding": "original bytes",
+      "sha256": "24713160900825542546a63e888eb851bf1d101a66a8ca3231ce20a0b6a91bb0"
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "bytes": 30107,
+      "hash_encoding": "original bytes",
+      "sha256": "551ced88dfe23ca0a5d3939221cd3f8ef0d2f65797403f6548f6075b7b253781"
+    },
+    {
+      "path": "docs/screenshots/render.jpg",
+      "bytes": 58682,
+      "hash_encoding": "original bytes",
+      "sha256": "2d8aa4ae293b81a0a639d0acf4e4d29080ada82ca99bd748ef7c47bdd3ac06a5"
+    },
+    {
+      "path": "docs/studio.png",
+      "bytes": 41657,
+      "hash_encoding": "original bytes",
+      "sha256": "44fbae421aa4cbf3814b04066a92cd7afef01857890d5002a6715c2c76b5caca"
+    },
+    {
+      "path": "evidence/assets.json",
+      "bytes": 1358,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "65c2aac32ffed2db668960c584d54f71512641adf5db125db0d57a1790d541ed"
+    },
+    {
+      "path": "evidence/browser-comparison.json",
+      "bytes": 2681,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "305063f0ceb3ac48bd02f5bf18e879d5d577d489596cc1b5a8b7b9910405bc42"
+    },
+    {
+      "path": "evidence/browser-export.png",
+      "bytes": 586528,
+      "hash_encoding": "original bytes",
+      "sha256": "400a344ba55d977897455e4deb9a0f52fbccb4d51eb8bc625878d9253f3e312d"
+    },
+    {
+      "path": "evidence/browser-render-report.json",
+      "bytes": 839,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "2469a7f45d7b10aa85be8abb70910d70918ff1c368d4e67ec3ee7281759424c6"
+    },
+    {
+      "path": "evidence/browser-review.json",
+      "bytes": 1045,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "5fa2a261dd83cf516006e84813386c4ba90b4ce4957ff14e616043c8aad029fe"
+    },
+    {
+      "path": "evidence/independent-oracle.json",
+      "bytes": 1505,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "215c9ca3351fdb9a14cbc60c07e5c9bf4240dc233ccecd79670fcb8408b369a3"
+    },
+    {
+      "path": "evidence/measurements.json",
+      "bytes": 14325,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "1c0b20d03d53d346ca288492ca6b658c627873c0fe15f7b262ccb87786689d6f"
+    },
+    {
+      "path": "evidence/screenshots.json",
+      "bytes": 2346,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "a63496dc0c3b702b4c50324a85bbdd8b25a1584bd38f50608651667e5ba2e92c"
+    },
+    {
+      "path": "evidence/validation.json",
+      "bytes": 2195,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "a864ed4f38579ff7c8f687f9c63f07566f5b4244374c73b46415526262a7ba43"
+    },
+    {
+      "path": "geometry.js",
+      "bytes": 5847,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "75b636d71828768a9fa8d68378766ee83367813fe79a645d70ad73e6c68bbb17"
+    },
+    {
+      "path": "index.html",
+      "bytes": 10012,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "05822b2ae085326667c1173dc19329cc465ff130655e8dd8a98ce45fe718a234"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1070,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "8616e9d82c10dc6a1c2af3897c194d6ddcc861ad2794a8add4ee3459020cd99b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 452,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "7876c5902dda2b62564765627dec847c00a5a35acd75f6aa657573c7c554e8a4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4985,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "cd26f735972edd59b5e8458f05855e1ece1cc49e5c2f2fbd4a321f4826c49a77"
+    },
+    {
+      "path": "run.py",
+      "bytes": 2442,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "ee8167571f9d166ba795f1e4c0c84dc040d12289d5b51615788704eacb9f6a82"
+    },
+    {
+      "path": "scripts/benchmark.mjs",
+      "bytes": 4148,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "ad13e66055ce7b2d6699854a46e6868f8e0eb0e2142701914a34e8e484e815d8"
+    },
+    {
+      "path": "scripts/finalize_evidence.py",
+      "bytes": 5484,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "268aef671f640dccfe576ba360aca4fc4ed33c1a2b282d5f304b028250141b9a"
+    },
+    {
+      "path": "scripts/oracle-fixture.mjs",
+      "bytes": 2544,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "84a3f0adf4adbb1cefbd74fc1609677f0e5faf6e4e0abc79fbb15e951e093bf8"
+    },
+    {
+      "path": "scripts/oracle.py",
+      "bytes": 4787,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "2944e5db666ca346ad8cedd904fd52ed4082855e6346674be3250c78f9f6a836"
+    },
+    {
+      "path": "scripts/prepare_assets.py",
+      "bytes": 1127,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "34993f519e89f15dc28f95fd95af99047bfbf967e79a5dac65e1bddaf6584ada"
+    },
+    {
+      "path": "scripts/render.mjs",
+      "bytes": 1759,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "7671ce18f7ce34bd32298d3eee5fb6a041798ea6a780de67ec2acbfd4f14b284"
+    },
+    {
+      "path": "scripts/verify_browser.py",
+      "bytes": 12518,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "f33490ea563c7d7b3dd26a032e9ef99c0f9554a3d2e99c788ff788f19cfd588b"
+    },
+    {
+      "path": "studio.js",
+      "bytes": 12620,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "886a13b69cf851276afff806774688ddc159eaf71b49ad9a48b17fb1e11c1bed"
+    },
+    {
+      "path": "style.css",
+      "bytes": 12699,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "2ed7d79286e9da351fe3b1335e3dd963659eee840be29858dd7f8e8372458ff8"
+    },
+    {
+      "path": "tests/core.test.js",
+      "bytes": 4949,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "593fce444e0757e55ce35eee7fbb49c9d52fa99007955b23e94837d827ac3ed2"
+    },
+    {
+      "path": "tests/studio.test.js",
+      "bytes": 6333,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "d1467600021dacda38beab0c9b0a8a2f8aa1f545d73a5e6c2af21e051faec61e"
+    },
+    {
+      "path": "tests/test_server.py",
+      "bytes": 2149,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "12ccf3b7793dbe827cb8bae6cf0551b087f5f8ba04d6ba2b77b01929c7460010"
+    },
+    {
+      "path": "tests/worker.test.js",
+      "bytes": 3137,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "b8f8525680584aa85b567c588d7a3957b9beab5f71f6842232f82db993fcce96"
+    },
+    {
+      "path": "worker.js",
+      "bytes": 2621,
+      "hash_encoding": "UTF-8 text with LF newlines",
+      "sha256": "fa43212e552f5d614ee1eccd102ee40089fcec3a64b13432d2ce7a3bcb60ecef"
+    }
+  ]
+}

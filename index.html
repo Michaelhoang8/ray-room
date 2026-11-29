@@ -3,204 +3,264 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Ray Room</title>
+    <meta name="theme-color" content="#eeebe4" />
+    <title>Ray Room — Render studio</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <header>
-      <h1>Ray Room</h1>
-      <nav>
-        <button id="metrics-open">Statistics</button
-        ><button id="settings-open">Scene settings</button
-        ><button id="png" disabled>Save PNG</button>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="Ray Room home"
+        ><span class="monogram" aria-hidden="true">r.</span>Ray Room</a
+      >
+      <nav aria-label="Studio tools">
+        <button id="metrics-open">Diagnostics</button><button id="save">Save scene</button
+        ><button id="png" class="dark" disabled>Export image</button>
       </nav>
     </header>
     <main>
-      <section class="stage" aria-label="Rendered scene">
-        <div class="stage-head">
-          <span id="caption">Still life / three spheres</span>
-          <div class="image-tools">
-            <button id="inspect" aria-pressed="false" disabled>Inspect pixels</button
-            ><span id="dimensions">480 × 300</span>
-          </div>
+      <div class="work-heading">
+        <div>
+          <p class="eyebrow">Render studio</p>
+          <h1 id="scene-title">Trefoil</h1>
         </div>
+        <div class="scene-meta">
+          <span id="geometry">Building geometry</span><span id="dimensions">640 × 480 px</span>
+        </div>
+      </div>
+      <section class="studio" aria-label="Render workspace">
         <div class="canvas-wrap">
           <canvas
             id="canvas"
+            width="640"
+            height="480"
             tabindex="0"
-            width="480"
-            height="300"
-            aria-label="Progressively rendered scene"
+            aria-label="Rendered sculpture; use pixel inspector for numeric values"
           ></canvas>
+          <div class="frame-label">
+            <span id="pass-label">Beauty</span><span id="samples-label">0 / 16 spp</span>
+          </div>
+          <div class="frame-tools">
+            <button id="inspect" disabled aria-pressed="false">Inspect pixel</button
+            ><button id="settings-open">Camera & light</button>
+          </div>
           <div id="pixel-inspector" hidden>
             <canvas
               id="pixel-zoom"
               width="90"
               height="90"
-              aria-label="Magnified nine-by-nine pixel neighborhood"
+              aria-label="Nine-by-nine pixel magnification"
             ></canvas
             ><output id="pixel-readout"></output>
           </div>
+          <div class="material-tools" aria-label="Sculpture material">
+            <span>Surface</span
+            ><button
+              data-material="copper"
+              class="swatch copper"
+              aria-label="Copper surface"
+              aria-pressed="true"
+            ></button
+            ><button
+              data-material="chalk"
+              class="swatch chalk"
+              aria-label="Chalk surface"
+              aria-pressed="false"
+            ></button
+            ><button
+              data-material="cobalt"
+              class="swatch cobalt"
+              aria-label="Cobalt surface"
+              aria-pressed="false"
+            ></button
+            ><button
+              data-material="graphite"
+              class="swatch graphite"
+              aria-label="Graphite surface"
+              aria-pressed="false"
+            ></button
+            ><span id="material-name">Copper</span>
+          </div>
+          <progress id="progress" value="0" max="1" aria-label="Rendering progress"></progress>
         </div>
-        <progress id="progress" value="0" max="300" aria-label="Rendering progress"></progress>
-        <div class="stage-foot">
-          <p id="status" role="status">Ready to render.</p>
-          <div class="viewer-actions">
-            <button id="cancel" type="button" disabled>Cancel</button
-            ><button id="render-again">Render</button>
+        <div class="render-bar">
+          <p id="status" role="status">Preparing render</p>
+          <div>
+            <button id="cancel" disabled>Stop</button
+            ><button id="render-again" class="render-button">
+              Render<span aria-hidden="true" class="play-icon"></span>
+            </button>
           </div>
         </div>
       </section>
+      <section class="scene-shelf" aria-label="Scene selection">
+        <div class="shelf-heading">
+          <h2>Scenes</h2>
+          <span>Original procedural geometry</span>
+        </div>
+        <div class="filmstrip">
+          <button data-scene="knot" aria-pressed="true">
+            <img src="assets/knot.png" alt="Copper trefoil sculpture" /><span
+              >Trefoil<small>Triangle mesh</small></span
+            >
+          </button>
+          <button data-scene="arch" aria-pressed="false">
+            <img src="assets/arch.png" alt="Copper ring and pale sphere" /><span
+              >Arc<small>Mixed geometry</small></span
+            >
+          </button>
+          <button data-scene="stack" aria-pressed="false">
+            <img src="assets/stack.png" alt="Balanced spheres" /><span
+              >Balance<small>Analytic spheres</small></span
+            >
+          </button>
+          <button data-scene="field" aria-pressed="false">
+            <img src="assets/field.png" alt="Array of small spheres" /><span
+              >Array<small>80 primitives</small></span
+            >
+          </button>
+        </div>
+      </section>
     </main>
-    <dialog id="settings-panel">
+    <footer>
+      <span>CPU path tracer · local Web Worker</span><span>Linear accumulation / sRGB output</span>
+    </footer>
+    <dialog id="settings-panel" class="settings-dialog">
       <div class="dialog-heading">
-        <h2>Scene settings</h2>
-        <button id="settings-close" aria-label="Close scene settings">×</button>
+        <h2>Scene controls</h2>
+        <button id="settings-close" aria-label="Close scene controls">×</button>
       </div>
       <form id="controls">
-        <label
-          >Scene<select name="scene">
-            <option value="still-life">Still life</option>
-            <option value="sphere-field">Sphere field</option>
-          </select></label
-        >
-        <div class="pair">
+        <fieldset>
+          <legend>Camera</legend>
           <label
-            >Width<input
-              name="width"
-              type="number"
-              min="16"
-              max="640"
-              value="480"
-              required /></label
+            >Orbit <output id="azimuth-out">24°</output
+            ><input name="azimuth" type="range" min="-180" max="180" value="24"
+          /></label>
+          <label
+            >Elevation <output id="elevation-out">16°</output
+            ><input name="elevation" type="range" min="5" max="75" value="16"
+          /></label>
+          <label
+            >Distance <output id="distance-out">8.6</output
+            ><input name="distance" type="range" min="5" max="16" step="0.1" value="8.6"
+          /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Area light</legend>
+          <label
+            >Size <output id="lightSize-out">3.5</output
+            ><input name="lightSize" type="range" min="0.2" max="6" step="0.1" value="3.5" /></label
           ><label
-            >Height<input name="height" type="number" min="16" max="480" value="300" required
+            >Radiance <output id="lightPower-out">9</output
+            ><input name="lightPower" type="range" min="0.1" max="30" step="0.1" value="9"
           /></label>
-        </div>
-        <div class="pair">
+        </fieldset>
+        <fieldset>
+          <legend>Render</legend>
+          <div class="pair">
+            <label
+              >Width<input
+                name="width"
+                type="number"
+                min="16"
+                max="960"
+                value="640"
+                required /></label
+            ><label
+              >Height<input name="height" type="number" min="16" max="720" value="480" required
+            /></label>
+          </div>
+          <div class="pair">
+            <label
+              >Samples / pixel<input
+                name="samples"
+                type="number"
+                min="1"
+                max="256"
+                value="16"
+                required /></label
+            ><label
+              >Max surface hits<input
+                name="bounces"
+                type="number"
+                min="1"
+                max="10"
+                value="5"
+                required
+            /></label>
+          </div>
           <label
-            >Samples / pixel<select name="samples">
-              <option>1</option>
-              <option selected>4</option>
-              <option>16</option>
-            </select></label
-          ><label
-            >Reflection depth<select name="bounces">
-              <option>0</option>
-              <option>1</option>
-              <option selected>2</option>
-              <option>3</option>
-            </select></label
-          >
-        </div>
-        <details open class="camera">
-          <summary>Camera</summary>
-          <label for="azimuth"
-            >Orbit <output for="azimuth">25°</output
-            ><input
-              id="azimuth"
-              name="azimuth"
-              type="range"
-              min="-180"
-              max="180"
-              value="25" /></label
-          ><label for="elevation"
-            >Elevation <output for="elevation">18°</output
-            ><input
-              id="elevation"
-              name="elevation"
-              type="range"
-              min="5"
-              max="70"
-              value="18" /></label
-          ><label for="distance"
-            >Distance <output for="distance">7.5</output
-            ><input
-              id="distance"
-              name="distance"
-              type="range"
-              min="4"
-              max="16"
-              step="0.1"
-              value="7.5"
+            >Exposure <output id="exposure-out">0 EV</output
+            ><input name="exposure" type="range" min="-3" max="3" step="0.25" value="0"
           /></label>
-        </details>
-        <details>
-          <summary>Light & surface</summary>
-          <label for="lightX"
-            >Light horizontal <output for="lightX">-3</output
-            ><input
-              id="lightX"
-              name="lightX"
-              type="range"
-              min="-8"
-              max="8"
-              step="0.1"
-              value="-3" /></label
-          ><label for="lightHeight"
-            >Light height <output for="lightHeight">6</output
-            ><input
-              id="lightHeight"
-              name="lightHeight"
-              type="range"
-              min="1"
-              max="12"
-              step="0.1"
-              value="6" /></label
-          ><label for="lightPower"
-            >Light power <output for="lightPower">5</output
-            ><input
-              id="lightPower"
-              name="lightPower"
-              type="range"
-              min="0.1"
-              max="10"
-              step="0.1"
-              value="5" /></label
-          ><label for="reflectivity"
-            >Reflectivity <output for="reflectivity">0.45</output
-            ><input
-              id="reflectivity"
-              name="reflectivity"
-              type="range"
-              min="0"
-              max="0.9"
-              step="0.01"
-              value="0.45"
-          /></label>
-        </details>
-        <details>
-          <summary>Renderer</summary>
+          <div class="pair">
+            <label
+              >Pass<select name="mode">
+                <option value="beauty">Beauty</option>
+                <option value="normals">Normals</option>
+                <option value="depth">Depth</option>
+              </select></label
+            ><label
+              >Traversal<select name="acceleration">
+                <option value="sah">12-bin SAH</option>
+                <option value="median">Median BVH</option>
+                <option value="brute">Brute force</option>
+              </select></label
+            >
+          </div>
           <label
-            >Display<select name="mode">
-              <option value="beauty">Shaded image</option>
-              <option value="normals">Surface normals</option>
-            </select></label
-          ><label class="check"
-            ><input name="acceleration" type="checkbox" checked /> Accelerate with BVH</label
-          >
-          <p class="hint">
-            Disable to compare intersection counts. The resulting pixels are identical.
-          </p>
-        </details>
-        <div class="actions">
-          <button class="primary" type="submit">Render scene</button>
-        </div>
+            >Seed<input name="seed" type="number" min="0" max="4294967295" value="41" required
+          /></label>
+        </fieldset>
+        <button class="dark full" type="submit">Render scene</button>
       </form>
       <div class="files">
-        <button id="save">Export scene</button
-        ><label class="file"
+        <label class="file"
           >Import scene<input id="import" type="file" accept="application/json,.json" /></label
-        ><button id="report" disabled>Render report</button>
+        ><button id="reset">Reset controls</button>
       </div>
+      <p class="hint">
+        Changes require a new render. Exposure can update a completed frame without retracing.
+      </p>
     </dialog>
-    <dialog id="metrics-panel">
+    <dialog id="metrics-panel" class="metrics-dialog">
       <div class="dialog-heading">
-        <h2>Render statistics</h2>
-        <button id="metrics-close" aria-label="Close statistics">×</button>
+        <h2>Render diagnostics</h2>
+        <button id="metrics-close" aria-label="Close diagnostics">×</button>
       </div>
+      <p id="diagnostic-state">Complete a render to inspect measurements.</p>
       <dl id="stats"></dl>
+      <div class="diagnostic-actions">
+        <button id="report" disabled>Export report</button
+        ><button id="linear" disabled>Export linear RGB</button>
+      </div>
+      <section class="comparison" aria-label="Traversal comparison">
+        <div class="comparison-head">
+          <h2>Traversal comparison</h2>
+          <button id="compare">Run comparison</button>
+        </div>
+        <p id="comparison-status">32 × 24 px · 2 samples · up to 5 hits · same seed and scene</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Time</th>
+              <th scope="col">Primitive tests</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-results"></tbody>
+        </table>
+        <button id="comparison-export" disabled>Export comparison</button>
+      </section>
+      <details>
+        <summary>Rendering model</summary>
+        <p>
+          Lambert diffuse / ideal mirror mixture. Rectangle light, next-event estimation,
+          cosine-weighted paths, Russian roulette after four hits. Finite path depth; no refraction,
+          textures, denoising, or GPU tracing. Samples are deterministic for a seed.
+        </p>
+      </details>
     </dialog>
   </body>
 </html>

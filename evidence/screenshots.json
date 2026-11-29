@@ -1,0 +1,72 @@
+{
+  "captured_on": "2026-11-29",
+  "method": "Root CUA browser controls and screenshot API; original emitted JPEG bytes saved directly.",
+  "screenshots": [
+    {
+      "path": "docs/screenshots/render.jpg",
+      "dimensions": [
+        1265,
+        889
+      ],
+      "bytes": 58682,
+      "sha256": "2d8aa4ae293b81a0a639d0acf4e4d29080ada82ca99bd748ef7c47bdd3ac06a5",
+      "description": "Actual CUA browser screenshot: completed 640x480 copper Trefoil, 16 samples, 29.81 seconds.",
+      "edited": false
+    },
+    {
+      "path": "docs/screenshots/camera.jpg",
+      "dimensions": [
+        1265,
+        889
+      ],
+      "bytes": 53389,
+      "sha256": "44d84b1e2df7328f38b248e66eea1b612ebac683eac034062f0d53c540ec0be1",
+      "description": "Actual CUA browser screenshot: camera, area-light and render settings dialog.",
+      "edited": false
+    },
+    {
+      "path": "docs/screenshots/materials.jpg",
+      "dimensions": [
+        1265,
+        889
+      ],
+      "bytes": 59977,
+      "sha256": "24713160900825542546a63e888eb851bf1d101a66a8ca3231ce20a0b6a91bb0",
+      "description": "Actual CUA browser screenshot: completed cobalt Trefoil, 16 samples, 30.06 seconds.",
+      "edited": false
+    },
+    {
+      "path": "docs/screenshots/diagnostics.jpg",
+      "dimensions": [
+        1265,
+        889
+      ],
+      "bytes": 57926,
+      "sha256": "5da82335bba165f70ca5790d68f389b287f6fa501037509926e295d7d3b4b708",
+      "description": "Actual CUA browser screenshot: measured SAH/median/brute comparison and exact-output verdict.",
+      "edited": false
+    },
+    {
+      "path": "docs/screenshots/cancelled.jpg",
+      "dimensions": [
+        1265,
+        889
+      ],
+      "bytes": 75754,
+      "sha256": "4ca01082c6ec32bea503ff317f2e082772f0edab79e15b1b84889b338f11e0ea",
+      "description": "Actual CUA browser screenshot: stopped partial frame at six of sixteen samples; completed exports disabled.",
+      "edited": false
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "dimensions": [
+        375,
+        812
+      ],
+      "bytes": 30107,
+      "sha256": "551ced88dfe23ca0a5d3939221cd3f8ef0d2f65797403f6548f6075b7b253781",
+      "description": "Actual CUA browser screenshot: completed cobalt Balance at a 390px mobile-sized viewport; no physical device claim.",
+      "edited": false
+    }
+  ]
+}

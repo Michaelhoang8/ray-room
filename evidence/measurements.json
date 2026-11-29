@@ -1,0 +1,492 @@
+{
+  "schema": "ray-room/measurement-v1",
+  "measured_at": "2026-11-29T18:15:26.044Z",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 5 7600X 6-Core Processor             "
+  },
+  "sources": {
+    "core.js": "06d044a2b72b911b992b1518c73df486c75f1e2cdf978d1bdbd3a4516867ab90",
+    "geometry.js": "75b636d71828768a9fa8d68378766ee83367813fe79a645d70ad73e6c68bbb17",
+    "studio.js": "886a13b69cf851276afff806774688ddc159eaf71b49ad9a48b17fb1e11c1bed",
+    "scripts/render.mjs": "7671ce18f7ce34bd32298d3eee5fb6a041798ea6a780de67ec2acbfd4f14b284"
+  },
+  "limitations": [
+    "Small CPU frames; no GPU, real-time, AAA workload or cross-machine speed claim.",
+    "Three measured runs follow one warmup per method; build and render included. Method order is fixed.",
+    "Convergence reference averages four different seeds at 256 spp each; it is a finite Monte Carlo estimate, not exact radiometric ground truth.",
+    "Finite surface-hit cap truncates transport; increasing samples cannot remove that bias."
+  ],
+  "comparisons": [
+    {
+      "scene": "arch",
+      "identical_linear_and_display": true,
+      "methods": [
+        {
+          "method": "sah",
+          "config": {
+            "scene": "arch",
+            "material": "copper",
+            "width": 32,
+            "height": 24,
+            "samples": 2,
+            "bounces": 5,
+            "azimuth": 24,
+            "elevation": 16,
+            "distance": 8.6,
+            "exposure": 0,
+            "lightSize": 3.5,
+            "lightPower": 9,
+            "seed": 41,
+            "acceleration": "sah",
+            "mode": "beauty"
+          },
+          "timing_ms": [
+            46.69109999999999,
+            45.762699999999995,
+            57.19730000000001
+          ],
+          "median_ms": 46.69109999999999,
+          "stats": {
+            "primaryRays": 1536,
+            "tracedRays": 3222,
+            "shadowRays": 1582,
+            "primitiveTests": 6073,
+            "boxTests": 37938,
+            "milliseconds": 46.69109999999999,
+            "buildMs": 37.46090000000001,
+            "primitives": 2561,
+            "nodes": 1625,
+            "leaves": 813,
+            "depth": 13
+          },
+          "linear_sha256": "7b05ff0a45c272c7375c5a64224f75c9fa6b3c075dcf9b5a23ad6e3622be19e9",
+          "rgba_sha256": "90118a09bf71dd1de31bdcadca8050fb8c23f1e5570e85aa3c3c80bdb4aa720a"
+        },
+        {
+          "method": "median",
+          "config": {
+            "scene": "arch",
+            "material": "copper",
+            "width": 32,
+            "height": 24,
+            "samples": 2,
+            "bounces": 5,
+            "azimuth": 24,
+            "elevation": 16,
+            "distance": 8.6,
+            "exposure": 0,
+            "lightSize": 3.5,
+            "lightPower": 9,
+            "seed": 41,
+            "acceleration": "median",
+            "mode": "beauty"
+          },
+          "timing_ms": [
+            14.799499999999966,
+            12.779099999999971,
+            13.511799999999994
+          ],
+          "median_ms": 13.511799999999994,
+          "stats": {
+            "primaryRays": 1536,
+            "tracedRays": 3222,
+            "shadowRays": 1582,
+            "primitiveTests": 7770,
+            "boxTests": 45306,
+            "milliseconds": 14.799499999999966,
+            "buildMs": 3.7776999999999816,
+            "primitives": 2561,
+            "nodes": 2047,
+            "leaves": 1024,
+            "depth": 11
+          },
+          "linear_sha256": "7b05ff0a45c272c7375c5a64224f75c9fa6b3c075dcf9b5a23ad6e3622be19e9",
+          "rgba_sha256": "90118a09bf71dd1de31bdcadca8050fb8c23f1e5570e85aa3c3c80bdb4aa720a"
+        },
+        {
+          "method": "brute",
+          "config": {
+            "scene": "arch",
+            "material": "copper",
+            "width": 32,
+            "height": 24,
+            "samples": 2,
+            "bounces": 5,
+            "azimuth": 24,
+            "elevation": 16,
+            "distance": 8.6,
+            "exposure": 0,
+            "lightSize": 3.5,
+            "lightPower": 9,
+            "seed": 41,
+            "acceleration": "brute",
+            "mode": "beauty"
+          },
+          "timing_ms": [
+            1409.1062,
+            1652.9188000000004,
+            1617.6472999999996
+          ],
+          "median_ms": 1617.6472999999996,
+          "stats": {
+            "primaryRays": 1536,
+            "tracedRays": 3222,
+            "shadowRays": 1582,
+            "primitiveTests": 12303044,
+            "boxTests": 0,
+            "milliseconds": 1409.1062,
+            "buildMs": 0.001199999999926149,
+            "primitives": 2561,
+            "nodes": 0,
+            "leaves": 0,
+            "depth": 0
+          },
+          "linear_sha256": "7b05ff0a45c272c7375c5a64224f75c9fa6b3c075dcf9b5a23ad6e3622be19e9",
+          "rgba_sha256": "90118a09bf71dd1de31bdcadca8050fb8c23f1e5570e85aa3c3c80bdb4aa720a"
+        }
+      ]
+    },
+    {
+      "scene": "field",
+      "identical_linear_and_display": true,
+      "methods": [
+        {
+          "method": "sah",
+          "config": {
+            "scene": "field",
+            "material": "copper",
+            "width": 32,
+            "height": 24,
+            "samples": 2,
+            "bounces": 5,
+            "azimuth": 24,
+            "elevation": 16,
+            "distance": 8.6,
+            "exposure": 0,
+            "lightSize": 3.5,
+            "lightPower": 9,
+            "seed": 41,
+            "acceleration": "sah",
+            "mode": "beauty"
+          },
+          "timing_ms": [
+            7.951100000000224,
+            7.776100000000042,
+            7.475199999999859
+          ],
+          "median_ms": 7.776100000000042,
+          "stats": {
+            "primaryRays": 1536,
+            "tracedRays": 3255,
+            "shadowRays": 1556,
+            "primitiveTests": 8972,
+            "boxTests": 23747,
+            "milliseconds": 7.951100000000224,
+            "buildMs": 1.1455000000005384,
+            "primitives": 80,
+            "nodes": 47,
+            "leaves": 24,
+            "depth": 6
+          },
+          "linear_sha256": "0341c423611b62c882af2bb16b919b90dec63d7788c40f183d50bf6a29789b4f",
+          "rgba_sha256": "253f1870ecd37de33829aa0f4d09a39f1033fd85bbb22d8d6ad382ccf5a76179"
+        },
+        {
+          "method": "median",
+          "config": {
+            "scene": "field",
+            "material": "copper",
+            "width": 32,
+            "height": 24,
+            "samples": 2,
+            "bounces": 5,
+            "azimuth": 24,
+            "elevation": 16,
+            "distance": 8.6,
+            "exposure": 0,
+            "lightSize": 3.5,
+            "lightPower": 9,
+            "seed": 41,
+            "acceleration": "median",
+            "mode": "beauty"
+          },
+          "timing_ms": [
+            6.191100000000006,
+            7.478699999999662,
+            5.949099999999817
+          ],
+          "median_ms": 6.191100000000006,
+          "stats": {
+            "primaryRays": 1536,
+            "tracedRays": 3255,
+            "shadowRays": 1556,
+            "primitiveTests": 7593,
+            "boxTests": 27029,
+            "milliseconds": 6.191100000000006,
+            "buildMs": 0.05010000000038417,
+            "primitives": 80,
+            "nodes": 63,
+            "leaves": 32,
+            "depth": 6
+          },
+          "linear_sha256": "0341c423611b62c882af2bb16b919b90dec63d7788c40f183d50bf6a29789b4f",
+          "rgba_sha256": "253f1870ecd37de33829aa0f4d09a39f1033fd85bbb22d8d6ad382ccf5a76179"
+        },
+        {
+          "method": "brute",
+          "config": {
+            "scene": "field",
+            "material": "copper",
+            "width": 32,
+            "height": 24,
+            "samples": 2,
+            "bounces": 5,
+            "azimuth": 24,
+            "elevation": 16,
+            "distance": 8.6,
+            "exposure": 0,
+            "lightSize": 3.5,
+            "lightPower": 9,
+            "seed": 41,
+            "acceleration": "brute",
+            "mode": "beauty"
+          },
+          "timing_ms": [
+            62.30240000000049,
+            67.21569999999974,
+            63.69639999999981
+          ],
+          "median_ms": 63.69639999999981,
+          "stats": {
+            "primaryRays": 1536,
+            "tracedRays": 3255,
+            "shadowRays": 1556,
+            "primitiveTests": 384880,
+            "boxTests": 0,
+            "milliseconds": 62.30240000000049,
+            "buildMs": 0.00019999999949504854,
+            "primitives": 80,
+            "nodes": 0,
+            "leaves": 0,
+            "depth": 0
+          },
+          "linear_sha256": "0341c423611b62c882af2bb16b919b90dec63d7788c40f183d50bf6a29789b4f",
+          "rgba_sha256": "253f1870ecd37de33829aa0f4d09a39f1033fd85bbb22d8d6ad382ccf5a76179"
+        }
+      ]
+    }
+  ],
+  "convergence": [
+    {
+      "scene": "stack",
+      "config": {
+        "scene": "stack",
+        "width": 48,
+        "height": 36,
+        "bounces": 5,
+        "acceleration": "sah"
+      },
+      "reference_seeds": [
+        1181,
+        2671,
+        3583,
+        4789
+      ],
+      "reference_samples_per_seed": 256,
+      "reference_linear_sha256": "6dd36448045f03ff10e9b7ab0170bc30d0b5097dc3a659602714bf5e201ca7eb",
+      "curve": [
+        {
+          "samples": 1,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.011475483882853719,
+              "milliseconds": 6.231000000001586
+            },
+            {
+              "seed": 99,
+              "mse": 0.008822920627139467,
+              "milliseconds": 4.737800000000789
+            },
+            {
+              "seed": 123,
+              "mse": 0.00861202784165414,
+              "milliseconds": 4.845700000001671
+            }
+          ],
+          "mean_mse": 0.009636810783882442
+        },
+        {
+          "samples": 4,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.0038975628641203792,
+              "milliseconds": 18.687799999999697
+            },
+            {
+              "seed": 99,
+              "mse": 0.0024047517863352136,
+              "milliseconds": 23.886399999999412
+            },
+            {
+              "seed": 123,
+              "mse": 0.0052534611473438785,
+              "milliseconds": 20.5070999999989
+            }
+          ],
+          "mean_mse": 0.003851925265933157
+        },
+        {
+          "samples": 16,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.0008720461241560671,
+              "milliseconds": 81.33499999999913
+            },
+            {
+              "seed": 99,
+              "mse": 0.0010382993183183633,
+              "milliseconds": 77.87119999999959
+            },
+            {
+              "seed": 123,
+              "mse": 0.0010400763510848687,
+              "milliseconds": 75.14199999999983
+            }
+          ],
+          "mean_mse": 0.000983473931186433
+        },
+        {
+          "samples": 64,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.0002558080542636998,
+              "milliseconds": 307.6240999999991
+            },
+            {
+              "seed": 99,
+              "mse": 0.0002296050280752975,
+              "milliseconds": 307.1350000000002
+            },
+            {
+              "seed": 123,
+              "mse": 0.00031073558838221423,
+              "milliseconds": 308.7566999999999
+            }
+          ],
+          "mean_mse": 0.0002653828902404039
+        }
+      ]
+    },
+    {
+      "scene": "knot",
+      "config": {
+        "scene": "knot",
+        "width": 48,
+        "height": 36,
+        "bounces": 5,
+        "acceleration": "sah"
+      },
+      "reference_seeds": [
+        1181,
+        2671,
+        3583,
+        4789
+      ],
+      "reference_samples_per_seed": 256,
+      "reference_linear_sha256": "15014add90e66cdaf7f449f37fb078b0c1913b10cbd05d36f70e1304a0d7e15b",
+      "curve": [
+        {
+          "samples": 1,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.022700251423524928,
+              "milliseconds": 51.4375
+            },
+            {
+              "seed": 99,
+              "mse": 0.05276521349544397,
+              "milliseconds": 53.04200000000128
+            },
+            {
+              "seed": 123,
+              "mse": 0.03266153247751712,
+              "milliseconds": 51.99989999999889
+            }
+          ],
+          "mean_mse": 0.03604233246549534
+        },
+        {
+          "samples": 4,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.007813908577431559,
+              "milliseconds": 85.18899999999849
+            },
+            {
+              "seed": 99,
+              "mse": 0.010957520754499728,
+              "milliseconds": 98.48389999999927
+            },
+            {
+              "seed": 123,
+              "mse": 0.007581109388663983,
+              "milliseconds": 102.49669999999969
+            }
+          ],
+          "mean_mse": 0.008784179573531756
+        },
+        {
+          "samples": 16,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.0017591996339982878,
+              "milliseconds": 208.60059999999794
+            },
+            {
+              "seed": 99,
+              "mse": 0.0024378649275609687,
+              "milliseconds": 229.939699999999
+            },
+            {
+              "seed": 123,
+              "mse": 0.0015329597972913048,
+              "milliseconds": 209.88450000000012
+            }
+          ],
+          "mean_mse": 0.0019100081196168535
+        },
+        {
+          "samples": 64,
+          "estimates": [
+            {
+              "seed": 51,
+              "mse": 0.000673801540681354,
+              "milliseconds": 702.8700000000026
+            },
+            {
+              "seed": 99,
+              "mse": 0.0005087279262619069,
+              "milliseconds": 723.4451000000008
+            },
+            {
+              "seed": 123,
+              "mse": 0.0004181639626704874,
+              "milliseconds": 704.9349000000002
+            }
+          ],
+          "mean_mse": 0.000533564476537916
+        }
+      ]
+    }
+  ]
+}

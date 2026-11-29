@@ -1,0 +1,35 @@
+{
+  "format": "ray-room/report-v2",
+  "config": {
+    "scene": "knot",
+    "material": "cobalt",
+    "width": 640,
+    "height": 480,
+    "samples": 16,
+    "bounces": 5,
+    "azimuth": 24,
+    "elevation": 16,
+    "distance": 8.6,
+    "exposure": 0,
+    "lightSize": 3.5,
+    "lightPower": 9,
+    "seed": 41,
+    "acceleration": "sah",
+    "mode": "beauty"
+  },
+  "stats": {
+    "primaryRays": 4915200,
+    "tracedRays": 10657241,
+    "shadowRays": 5165283,
+    "primitiveTests": 41089610,
+    "boxTests": 221837188,
+    "milliseconds": 30061.799999952316,
+    "buildMs": 51,
+    "primitives": 2304,
+    "nodes": 1495,
+    "leaves": 748,
+    "depth": 13
+  },
+  "rgba_sha256": "0eb87461b78bedf4ff8b6ce6094fa68dedda0a1c7cb9cc51be067f69744abdc3",
+  "scope": "Local CPU finite-depth path render; wall time includes worker tile scheduling."
+}

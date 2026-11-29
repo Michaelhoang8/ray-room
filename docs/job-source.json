@@ -1,0 +1,35 @@
+{
+  "id": "cloudchamber-graphics",
+  "url": "https://job-boards.greenhouse.io/cloudchamberen/jobs/7720901003",
+  "title": "Senior Graphics Programmer",
+  "employer": "Cloud Chamber / 2K",
+  "location": "Montreal, Quebec, Canada; page tags remote; Quebec candidates require French and English.",
+  "verified_on": "2026-11-29",
+  "status": "live official posting",
+  "historical": false,
+  "date_evidence": {
+    "first_published": "2026-05-04T14:22:48-04:00",
+    "updated_at": "2026-10-27T12:15:16-04:00",
+    "created_at": null,
+    "meaning": "Publisher API timestamps; update time is not original publication time. Current availability verified separately."
+  },
+  "verification": {
+    "primary_api": "https://boards-api.greenhouse.io/v1/boards/cloudchamberen/jobs/7720901003",
+    "api_http_status": 200,
+    "api_response_sha256": "0ec5e5219de3bbfbb07b798ec302774e0294b3d9eb2f8d452ac154d85bca2277",
+    "web_check": "Full official page and application fields rendered",
+    "apply_url": "https://job-boards.greenhouse.io/cloudchamberen/jobs/7720901003",
+    "application_form_observed": true
+  },
+  "skills": [
+    "C/C++",
+    "3D mathematics",
+    "GPU and low-level graphics APIs",
+    "shader/rendering systems",
+    "graphics debugging/profiling",
+    "content-production tools"
+  ],
+  "seniority_scope": "Senior stretch: 5+ years and shipped AAA game experience; not a junior eligibility claim.",
+  "responsibility_summary": "Rendering implementation, content tooling and visual/performance debugging; Unreal-specific work is not implied by a standalone renderer.",
+  "project_choices_not_employer_claims": true
+}

@@ -1,0 +1,41 @@
+{
+  "source": "Original procedural scenes rendered by scripts/render.mjs --thumbnails",
+  "items": [
+    {
+      "scene": "knot",
+      "width": 240,
+      "height": 180,
+      "samples": 32,
+      "source_ppm_sha256": "b19ab9e0b986fc87a143deeb47ceb055037d21b555d81be533f7d004e0c86c4c",
+      "png": "assets/knot.png",
+      "png_sha256": "a7bdf7f675db4561f04aebe2219c62025bce2453cc7d82fa270f484d0c20f7ae"
+    },
+    {
+      "scene": "arch",
+      "width": 240,
+      "height": 180,
+      "samples": 32,
+      "source_ppm_sha256": "3dc605aad1301ac8783b1a21c43e721dda27f3e3aa4caecc6a380633cec9a782",
+      "png": "assets/arch.png",
+      "png_sha256": "9389cdd7d007e59d02994738e98ee4140f4c9997614f3e10900bb36001d4d330"
+    },
+    {
+      "scene": "stack",
+      "width": 240,
+      "height": 180,
+      "samples": 32,
+      "source_ppm_sha256": "0c2ef813762954fc31f6d67ae6f760c199e8d18b19089ccfd6ea43a9ff2ebb39",
+      "png": "assets/stack.png",
+      "png_sha256": "6dc7a1acb3cf813fc2b5b115ff5c89385ef69b6da735dd227455b7b779e606b7"
+    },
+    {
+      "scene": "field",
+      "width": 240,
+      "height": 180,
+      "samples": 32,
+      "source_ppm_sha256": "3a2fa15796515cf6683642a5d2af2eac06819e3f002988f90401e0b2acedc6ad",
+      "png": "assets/field.png",
+      "png_sha256": "d96377dc5d82edf3730a1203f71947d7954805f1f0f70d1ab346a0f352a06d3f"
+    }
+  ]
+}

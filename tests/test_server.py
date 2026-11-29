@@ -11,13 +11,18 @@ class StaticServerTests(unittest.TestCase):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
-            for path, expected in [('/', 200), ('/worker.js', 200), ('/core.js', 200), ('/.git/config', 404), ('/../run.py', 404)]:
+            for path, expected in [('/', 200), ('/worker.js', 200), ('/core.js', 200),
+                                   ('/studio.js', 200), ('/geometry.js', 200), ('/benchmark-worker.js', 200),
+                                   ('/assets/knot.png', 200), ('/assets/../run.py', 404),
+                                   ('/assets/%2e%2e/run.py', 404), ('/.git/config', 404), ('/../run.py', 404)]:
                 connection = HTTPConnection(*server.server_address, timeout=3)
                 connection.request('GET', path)
                 response = connection.getresponse()
                 self.assertEqual(response.status, expected)
                 self.assertEqual(len(response.read()), int(response.headers['Content-Length']))
                 self.assertIn("connect-src 'none'", response.headers['Content-Security-Policy'])
+                if path == '/assets/knot.png':
+                    self.assertEqual(response.headers['Content-Type'], 'image/png')
                 connection.close()
             connection = HTTPConnection(*server.server_address, timeout=3)
             connection.request('HEAD', '/')

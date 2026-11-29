@@ -7,7 +7,11 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'),
-          '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript')}
+          '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript'),
+          '/geometry.js': ('geometry.js', 'text/javascript'), '/studio.js': ('studio.js', 'text/javascript'),
+          '/benchmark-worker.js': ('benchmark-worker.js', 'text/javascript')}
+for scene in ('knot', 'arch', 'stack', 'field'):
+    ASSETS[f'/assets/{scene}.png'] = (f'assets/{scene}.png', 'image/png')
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -18,7 +22,8 @@ class Handler(BaseHTTPRequestHandler):
         status = 200 if asset else 404 if valid else 400
         body = (ROOT / asset[0]).read_bytes() if asset else b'Not found' if valid else b'Use a loopback Host header'
         self.send_response(status)
-        self.send_header('Content-Type', (asset[1] if asset else 'text/plain') + '; charset=utf-8')
+        media_type = asset[1] if asset else 'text/plain'
+        self.send_header('Content-Type', media_type + ('; charset=utf-8' if media_type.startswith('text/') else ''))
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')

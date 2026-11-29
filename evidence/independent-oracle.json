@@ -1,0 +1,57 @@
+{
+  "schema": "ray-room/independent-oracle-v1",
+  "checked_at": "2026-11-29T18:07:40.233677+00:00",
+  "input_sha256": "b64c9d673fbfde3fb09951abadfc21f160359760afc207c1c91ccfedce103341",
+  "rays": 1600,
+  "methods_per_ray": 3,
+  "max_distance_absolute_error": 7.638334409421077e-14,
+  "scenes": [
+    {
+      "scene": "knot",
+      "rays": 400,
+      "hits": 211,
+      "primitives": 2304
+    },
+    {
+      "scene": "arch",
+      "rays": 400,
+      "hits": 206,
+      "primitives": 2561
+    },
+    {
+      "scene": "stack",
+      "rays": 400,
+      "hits": 206,
+      "primitives": 4
+    },
+    {
+      "scene": "field",
+      "rays": 400,
+      "hits": 212,
+      "primitives": 80
+    }
+  ],
+  "passed": true,
+  "direct_light": {
+    "samples": 100000,
+    "mean": [
+      0.15801168210426092,
+      0.14843521652218497,
+      0.13167640175355194
+    ],
+    "standard_error": [
+      8.695972768724793e-05,
+      8.168944116073408e-05,
+      7.246643973934805e-05
+    ],
+    "fixture": "Unoccluded unit-radiance 2x2 rectangle at height2 over the floor origin; one surface hit, no indirect transport.",
+    "quadrature_resolution": 400,
+    "quadrature_expected_rgb": [
+      0.15804145845776058,
+      0.14846318824819932,
+      0.13170121538146715
+    ],
+    "tolerance": "Five sample standard errors plus 1e-6 quadrature allowance"
+  },
+  "scope": "Independent plane/Gram triangle and quadratic sphere oracle, plus rectangular direct-light quadrature. No full indirect-transport reference renderer."
+}
