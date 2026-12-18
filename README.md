@@ -53,8 +53,6 @@ The CI browser runner covers actual downloads, pixel/report hashes, exposure, ma
 
 ## Job reference and scope
 
-The rebuild is informed by the current [Cloud Chamber Senior Graphics Programmer posting in Montreal](https://job-boards.greenhouse.io/cloudchamberen/jobs/7720901003), verified November 29, 2026: rendering implementation, art-driven tooling, visual debugging and performance analysis. It is a **senior stretch reference** requiring 5+ years and shipped AAA experience; Quebec candidates need French and English. This project does not claim those qualifications, employer affiliation, Unreal integration, C++ implementation or GPU rendering. [Source record](docs/job-source.json).
-
 Materials are named color/mirror presets, not measured optical materials. The renderer has finite-depth bias, flat-shaded meshes and fixed tolerances for these bounded scenes. It has no refraction, textures, denoising, arbitrary mesh import or production watertight guarantee.
 
-[Architecture and estimator](docs/ARCHITECTURE.md) · [Interview guide](docs/INTERVIEW.md) · [Asset provenance](docs/PROVENANCE.md) · [MIT license](LICENSE)
+[Architecture and estimator](docs/ARCHITECTURE.md) · [Asset provenance](docs/PROVENANCE.md) · [MIT license](LICENSE)

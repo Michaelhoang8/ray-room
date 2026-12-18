@@ -10,8 +10,6 @@ Earlier light-interface evidence is preserved separately: `evidence/browser-ligh
 
 The [earlier hosted CI run](https://github.com/Michaelhoang8/ray-room/actions/runs/46296222045) passed and retains its actual Chromium recording/screenshots as workflow artifacts. That recording predates the dark theme. The updated workflow adds dark/local-font checks and awaits execution after publication. No local video or local Playwright execution is claimed. Mobile-sized viewport emulation is not physical-device testing.
 
-The job source is the live [Cloud Chamber Senior Graphics Programmer posting](https://job-boards.greenhouse.io/cloudchamberen/jobs/7720901003), verified November 29, 2026. Publisher metadata reports initial publication May 4 and update October 27, 2026. `job-source.json` records primary API identity/hash and the exact date meanings. The Canadian location is Montreal, with French and English proficiency required for Quebec candidates. This is an independent project, without employer affiliation or endorsement.
-
 Mathematical references:
 
 - [PBRT 4e: Bounding Volume Hierarchies](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies) — conceptual reference for primitive bounds and surface-area splitting.

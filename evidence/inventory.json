@@ -110,18 +110,6 @@
       "sha256": "960446cf04da659c37f0df780e51e9f0aa93fa06a39617c37e578508bc847921"
     },
     {
-      "path": "docs/INTERVIEW.md",
-      "bytes": 3261,
-      "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "a3337d8395d2839fd07881e5a52b82212e25e5290320d10ac5a7000a1fb0214e"
-    },
-    {
-      "path": "docs/job-source.json",
-      "bytes": 1626,
-      "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "6d72e9738716cbb3777cc2164f99bbff5a37b2594ef6bd5d994639252c8383d9"
-    },
-    {
       "path": "docs/PROVENANCE.md",
       "bytes": 3730,
       "hash_encoding": "UTF-8 text with LF newlines",
