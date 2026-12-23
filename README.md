@@ -51,7 +51,7 @@ node scripts/benchmark.mjs
 
 The CI browser runner covers actual downloads, pixel/report hashes, exposure, materials, invalid imports, normal passes, comparisons, cancellation and 390px overflow. Its screenshots and actual browser recording are retained as workflow artifacts. [Runbook](docs/RUNBOOK.md) · [Independent oracle](evidence/independent-oracle.json).
 
-## Job reference and scope
+## Scope
 
 Materials are named color/mirror presets, not measured optical materials. The renderer has finite-depth bias, flat-shaded meshes and fixed tolerances for these bounded scenes. It has no refraction, textures, denoising, arbitrary mesh import or production watertight guarantee.
 
