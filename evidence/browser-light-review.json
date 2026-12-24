@@ -1,6 +1,6 @@
 {
   "reviewed_on": "2026-11-29",
-  "method": "Root CUA interaction; export validation repeated independently with Pillow and SHA-256.",
+  "method": "Browser interaction; export validation repeated independently with Pillow and SHA-256.",
   "actual_downloaded_png_dimensions": [
     640,
     480

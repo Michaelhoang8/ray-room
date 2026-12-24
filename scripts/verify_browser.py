@@ -1,6 +1,6 @@
 """CI browser regressions and actual running-app captures.
 
-This runner is separate from interactive CUA review. It starts and stops its own
+This runner is separate from interactive browser review. It starts and stops its own
 loopback server, uses bounded small render fixtures, and records actual Chromium.
 """
 from __future__ import annotations

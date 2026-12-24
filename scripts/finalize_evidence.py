@@ -8,12 +8,12 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 descriptions = {
-    'render.jpg': 'Actual CUA browser screenshot: completed 640x480 copper Trefoil, 16 samples, 31.11 seconds.',
-    'camera.jpg': 'Actual CUA browser screenshot: camera, area-light and render settings dialog.',
-    'materials.jpg': 'Actual CUA browser screenshot: completed cobalt Trefoil, 16 samples, 32.74 seconds.',
-    'diagnostics.jpg': 'Actual CUA browser screenshot: measured SAH/median/brute comparison and exact-output verdict.',
-    'cancelled.jpg': 'Actual CUA browser screenshot: stopped partial frame at seven of sixteen samples; completed exports disabled.',
-    'mobile.jpg': 'Actual CUA browser screenshot: completed cobalt Balance at a 390px mobile-sized viewport; no physical device claim.',
+    'render.jpg': 'Actual browser screenshot: completed 640x480 copper Trefoil, 16 samples, 31.11 seconds.',
+    'camera.jpg': 'Actual browser screenshot: camera, area-light and render settings dialog.',
+    'materials.jpg': 'Actual browser screenshot: completed cobalt Trefoil, 16 samples, 32.74 seconds.',
+    'diagnostics.jpg': 'Actual browser screenshot: measured SAH/median/brute comparison and exact-output verdict.',
+    'cancelled.jpg': 'Actual browser screenshot: stopped partial frame at seven of sixteen samples; completed exports disabled.',
+    'mobile.jpg': 'Actual browser screenshot: completed cobalt Balance at a 390px mobile-sized viewport; no physical device claim.',
 }
 screenshots = []
 for name, description in descriptions.items():
@@ -25,7 +25,7 @@ for name, description in descriptions.items():
                         'bytes': path.stat().st_size, 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                         'description': description, 'edited': False})
 (ROOT / 'evidence/screenshots.json').write_text(json.dumps({'captured_on': '2026-11-29',
-    'method': 'Root CUA browser controls and screenshot API; original emitted JPEG bytes saved directly.',
+    'method': 'Browser controls and screenshot API; original emitted JPEG bytes saved directly.',
     'screenshots': screenshots}, indent=2) + '\n', encoding='utf-8', newline='\n')
 
 report = json.loads((ROOT / 'evidence/browser-render-report.json').read_text(encoding='utf-8'))
@@ -37,7 +37,7 @@ comparison = json.loads((ROOT / 'evidence/browser-comparison.json').read_text(en
 assert comparison['equal'] and len(comparison['results']) == 3
 assert len({item['linear_sha256'] for item in comparison['results']}) == 1
 assert len({item['rgba_sha256'] for item in comparison['results']}) == 1
-# Review observations are authored from actual CUA results, never reconstructed from screenshots.
+# Review observations are authored from actual browser results, never reconstructed from screenshots.
 qa = json.loads((ROOT / 'evidence/browser-review.json').read_text(encoding='utf-8'))
 dark_comparison = json.loads((ROOT / 'evidence/browser-dark-comparison.json').read_text(encoding='utf-8'))
 assert dark_comparison['equal'] and len(dark_comparison['results']) == 3
@@ -46,8 +46,8 @@ assert len({item['rgba_sha256'] for item in dark_comparison['results']}) == 1
 assert qa['current_dark_comparison']['equal_linear_and_display_hashes']
 validation_path = ROOT / 'evidence/validation.json'
 validation = json.loads(validation_path.read_text(encoding='utf-8'))
-validation['browser_status'] = 'Parent CUA dark-theme desktop/mobile recaptures passed; six current JPEGs plus new exact-output comparison. Earlier PNG/report and successful hosted CI remain explicitly labeled as prior light-theme evidence. Current theme hosted CI pending publication; no local Playwright.'
-validation['peer_review']['resolution'] = 'invalidate() advances importRevision; controlled delayed File.text CI regressions added. Parent CUA covered normal interactions/cancellation. Earlier hosted CI run46296222045 passed; new theme checks await publication.'
+validation['browser_status'] = 'Browser dark-theme desktop/mobile recaptures passed; six current JPEGs plus new exact-output comparison. Earlier PNG/report and successful hosted CI remain explicitly labeled as prior light-theme evidence. Current theme hosted CI pending publication; no local Playwright.'
+validation['peer_review']['resolution'] = 'invalidate() advances importRevision; controlled delayed File.text CI regressions added. Browser review covered normal interactions/cancellation. Earlier hosted CI run46296222045 passed; new theme checks await publication.'
 validation['browser_review'] = 'evidence/browser-review.json'
 validation_path.write_text(json.dumps(validation, indent=2) + '\n', encoding='utf-8', newline='\n')
 

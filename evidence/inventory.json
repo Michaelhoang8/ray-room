@@ -189,9 +189,9 @@
     },
     {
       "path": "evidence/browser-light-review.json",
-      "bytes": 1045,
+      "bytes": 1044,
       "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "5fa2a261dd83cf516006e84813386c4ba90b4ce4957ff14e616043c8aad029fe"
+      "sha256": "58af39d1b5f5f7e4a7925f9fec93e5f44ee337e7867eb849f667105a70be8360"
     },
     {
       "path": "evidence/browser-render-report.json",
@@ -201,9 +201,9 @@
     },
     {
       "path": "evidence/browser-review.json",
-      "bytes": 2965,
+      "bytes": 2962,
       "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "9a8010721bf5052f62878606df4e9d18643ab93b9dab2716f42805bb9c58950b"
+      "sha256": "28e4588861e1ada2d4e285fa0da2902722472d69c3a17f0972e6f4e847459767"
     },
     {
       "path": "evidence/independent-oracle.json",
@@ -219,21 +219,21 @@
     },
     {
       "path": "evidence/screenshots.json",
-      "bytes": 2348,
+      "bytes": 2315,
       "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "558f0102eea7deaa7a385398f49c70a3c9bdeb8747facd7e8abe3493d2fe90dc"
+      "sha256": "6830cf661964ce36259c2571053adea7d8b9628ef9741d9450ddf70c4e01057a"
     },
     {
       "path": "evidence/theme-validation.json",
-      "bytes": 1066,
+      "bytes": 1063,
       "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "351948b51c694567cd019622afb6a6f833db03381919d9df35eb349ea7a37f60"
+      "sha256": "7a86d8201d2e88d9d693d36aaac9ad0e7e8ffa9d3a1c54c37358957a84deb8f2"
     },
     {
       "path": "evidence/validation.json",
-      "bytes": 2296,
+      "bytes": 2297,
       "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "23fd073485982116925df1b00634c78f4f439d732f0a15b3203b504d582a9054"
+      "sha256": "e3dcaa4650831d86555b381e6e1df46fa9132dfbec31e48185e904612e07e945"
     },
     {
       "path": "geometry.js",
@@ -285,9 +285,9 @@
     },
     {
       "path": "scripts/finalize_evidence.py",
-      "bytes": 4999,
+      "bytes": 4971,
       "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "39d1a270b398183efff1fe9bb308dc27ebc856c7b90b74f8a9ca9b167ed7c10e"
+      "sha256": "71606e8d6591baea86e722247c0678565f2ca51563e291d5b102c10b3065adad"
     },
     {
       "path": "scripts/oracle-fixture.mjs",
@@ -315,9 +315,9 @@
     },
     {
       "path": "scripts/verify_browser.py",
-      "bytes": 12965,
+      "bytes": 12969,
       "hash_encoding": "UTF-8 text with LF newlines",
-      "sha256": "057742dcb05098a760979de17b339fa131d5f1e1232cad845e9976b525869c3e"
+      "sha256": "d022e13157b3f3cecccf0b6de12aa92ddd7a1ed8a9ebd3a15e9c8d7fc3aef0ad"
     },
     {
       "path": "studio.js",
