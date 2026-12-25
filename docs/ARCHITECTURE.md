@@ -14,7 +14,7 @@ At every non-emissive hit, a point is uniformly sampled on a downward-facing rec
 
 A visibility query excludes the sampled emitter and ends just before it. Diffuse continuations that hit this emitter contribute no second emission estimate; camera and ideal-mirror paths may see it. This is next-event estimation with disjoint treatment of direct diffuse and specular paths, **not** multiple importance sampling. The environment has no direct-light sampler, so its contribution comes from continuation rays only.
 
-After four surface hits, Russian roulette uses `min(0.95, max(throughput))`; surviving throughput is divided by survival probability. A configurable maximum of 1–10 surface hits still truncates paths. The renderer therefore has finite-depth bias, and more samples only reduce Monte Carlo error at the chosen depth. It has no refractive transport, texture filtering, motion blur, denoiser, GPU backend, or spectral transport.
+After four surface hits, Russian roulette uses `min(0.95, max(throughput))`; surviving throughput is divided by survival probability. A configurable maximum of 1–10 surface hits still truncates paths. The renderer therefore has finite-depth bias, and more samples only reduce Monte Carlo error at the chosen depth. It has no refractive transport, texture filtering, motion blur, denoiser or GPU backend.
 
 ## Reproducibility and presentation
 
@@ -33,3 +33,9 @@ The live comparison uses one small 32×24, 2-sample frame per method, at up to f
 ## Numerical boundaries
 
 The examples use a bounded coordinate scale. Triangle determinants and ray offsets use fixed epsilons, not a general watertight error-bound scheme. Meshes are flat shaded; seam/shared-edge robustness is not a production CAD guarantee. Scalar JavaScript numbers are IEEE-754 doubles, but native-endian linear buffer hashes are compared only within each process/platform; cross-platform evidence compares geometry with tolerance. All assets are generated locally, with no arbitrary mesh parser or untrusted shader execution.
+
+## Odd socks
+
+`socks/laundry.cpp` is a separate path tracer. Each sock is a signed distance field (two capsules blended, extruded and rounded, with knit and ribs as small displacements), sphere traced inside its bounding cylinder. Light is carried in fifteen 20 nm bands. The result for a pixel is how much of each band gets from the window to the camera, so relighting is a weighted sum: `XYZ = Σ transport[band] × Σ(lamp × observer in that band)`. `--check` tests that no step can pass through a sock, that energy is conserved, and that bands stay independent.
+
+`socks/light.js` does the colour: band weights, CIELAB, CIEDE2000 and a Bradford adaptation set to 88%, so a little of each lamp's colour is left in. Against 5 nm sums, the fifteen bands are at most 1.14 CIEDE2000 units out (the spiky shop tube) and under 0.5 for daylight and the bulb.

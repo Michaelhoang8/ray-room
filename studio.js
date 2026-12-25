@@ -2,10 +2,10 @@ import { add, sub, mul, dot, cross, unit, reflect } from './core.js';
 import { triangle, sphere, buildTree, closest, treeMetrics, EPSILON } from './geometry.js';
 
 export const SCENES = [
-  { id: 'knot', name: 'Trefoil', subtitle: 'Closed triangle surface' },
-  { id: 'arch', name: 'Arc', subtitle: 'Ring & sphere study' },
-  { id: 'stack', name: 'Balance', subtitle: 'Analytic spheres' },
-  { id: 'field', name: 'Array', subtitle: 'Acceleration study' },
+  { id: 'knot', name: 'Knot' },
+  { id: 'arch', name: 'Ring and ball' },
+  { id: 'stack', name: 'Balancing act' },
+  { id: 'field', name: 'Eighty balls' },
 ];
 export const MATERIALS = {
   copper: { color: [0.7, 0.26, 0.12], mirror: 0.38 },

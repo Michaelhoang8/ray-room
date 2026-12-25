@@ -27,6 +27,13 @@ jobs:
       - run: node --test
       - run: npm run check
       - run: python -m unittest discover -s tests -v
+      - name: The sock program follows light properly, and still draws
+        if: runner.os == 'Linux'
+        run: |
+          g++ -O2 -std=c++20 -Wall -Wextra -Werror -pthread socks/laundry.cpp -o laundry
+          ./laundry --check
+          ./laundry socks/scene.txt small 96 72 8
+          test "$(stat -c %s small.bands)" = 414720
       - run: node scripts/oracle-fixture.mjs
       - run: python scripts/oracle.py
       - uses: actions/upload-artifact@v4

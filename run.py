@@ -12,8 +12,12 @@ ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 't
           '/benchmark-worker.js': ('benchmark-worker.js', 'text/javascript')}
 for scene in ('knot', 'arch', 'stack', 'field'):
     ASSETS[f'/assets/{scene}.png'] = (f'assets/{scene}.png', 'image/png')
-for name in ('DMSans.ttf', 'CormorantGaramond.ttf', 'CormorantGaramond-Italic.ttf'):
-    ASSETS[f'/assets/fonts/{name}'] = (f'assets/fonts/{name}', 'font/ttf')
+for name in ('Paytone.woff2', 'RedHat.woff2'):
+    ASSETS[f'/assets/fonts/{name}'] = (f'assets/fonts/{name}', 'font/woff2')
+ASSETS['/socks'] = ('socks/index.html', 'text/html')
+APP_RULES = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'none'"
+# The sock page is one closed file: everything it needs is inside it, and it can't fetch anything.
+SOCK_RULES = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -29,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'none'")
+        self.send_header('Content-Security-Policy', SOCK_RULES if asset and asset[0].startswith('socks/') else APP_RULES)
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(body)

@@ -2,5 +2,6 @@
 *.png binary
 *.webm binary
 *.mp4 binary
-*.ttf binary
-assets/fonts/*-OFL.txt -text -whitespace
+*.woff2 binary
+*.webp binary
+*OFL.txt -text -whitespace

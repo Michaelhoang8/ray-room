@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check core.js && node --check geometry.js && node --check studio.js && node --check app.js && node --check worker.js && node --check benchmark-worker.js",
+    "check": "node --check core.js && node --check geometry.js && node --check studio.js && node --check app.js && node --check worker.js && node --check socks/light.js && node --check benchmark-worker.js",
     "benchmark": "node scripts/benchmark.mjs",
     "thumbnails": "node scripts/render.mjs --thumbnails"
   },

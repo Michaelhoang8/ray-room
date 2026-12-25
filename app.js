@@ -12,7 +12,7 @@ let config = { ...DEFAULTS },
 let inspectPoint = { x: 0, y: 0 };
 let compareWorker = null,
   comparison = null;
-const titleCase = (value) => value[0].toUpperCase() + value.slice(1);
+const FINDERS = { sah: 'Careful boxes', median: 'Simple boxes', brute: 'Checking everything' };
 
 function read() {
   const next = { ...config };
@@ -36,7 +36,7 @@ function labels() {
     const suffix = ['azimuth', 'elevation'].includes(element.name)
       ? '°'
       : element.name === 'exposure'
-        ? ' EV'
+        ? ''
         : '';
     $(element.name + '-out').value = element.value + suffix;
   }
@@ -50,7 +50,6 @@ function labels() {
     .forEach((button) =>
       button.setAttribute('aria-pressed', String(button.dataset.material === config.material)),
     );
-  $('material-name').textContent = titleCase(config.material);
 }
 
 function invalidate(message) {
@@ -65,13 +64,13 @@ function invalidate(message) {
   $('comparison-export').disabled = true;
   $('comparison-results').replaceChildren();
   $('comparison-status').textContent =
-    '32 × 24 px · 2 samples · up to 5 hits · same seed and scene';
+    'The same tiny picture, drawn three ways';
   completed = null;
   for (const id of ['cancel', 'png', 'report', 'linear', 'inspect']) $(id).disabled = true;
   $('inspect').setAttribute('aria-pressed', 'false');
   $('pixel-inspector').hidden = true;
   $('stats').replaceChildren();
-  $('diagnostic-state').textContent = 'Complete a render to inspect measurements.';
+  $('diagnostic-state').textContent = 'Finish a picture to see.';
   $('status').textContent = message;
   document.body.dataset.state = 'idle';
 }
@@ -100,15 +99,15 @@ form.addEventListener('input', (event) => {
   if (event.target.name === 'exposure' && completed) {
     config.exposure = Number(event.target.value);
     drawCompleted();
-    $('status').textContent = `Complete · exposure ${config.exposure.toFixed(2)} EV · no retrace`;
+    $('status').textContent = `Brightness changed. No need to draw it again.`;
     inspectPixel();
-  } else invalidate('Settings changed · render to update the frame');
+  } else invalidate('Changed. Draw it again to see.');
 });
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   render();
 });
-$('cancel').onclick = () => invalidate('Stopped · partial frame retained · exports disabled');
+$('cancel').onclick = () => invalidate('Stopped. This is as far as it got.');
 $('render-again').onclick = render;
 
 function render() {
@@ -119,20 +118,20 @@ function render() {
     return;
   }
   $('settings-panel').close();
-  invalidate('Rendering · first sample');
+  invalidate('Drawing the first ray for each dot');
   const current = revision;
   document.body.dataset.state = 'rendering';
   canvas.width = config.width;
   canvas.height = config.height;
-  context.fillStyle = '#201c19';
+  context.fillStyle = '#ddd6da';
   context.fillRect(0, 0, canvas.width, canvas.height);
   $('progress').value = 0;
   $('cancel').disabled = false;
   $('scene-title').textContent = SCENES.find((scene) => scene.id === config.scene).name;
-  $('dimensions').textContent = `${config.width} × ${config.height} px`;
-  $('pass-label').textContent = titleCase(config.mode);
-  $('samples-label').textContent = `0 / ${config.samples} spp`;
-  $('geometry').textContent = 'Building geometry';
+  $('dimensions').textContent = `${config.width} by ${config.height}`;
+  $('pass-label').textContent = { beauty: 'Light', normals: 'Which way it faces', depth: 'How far away' }[config.mode];
+  $('samples-label').textContent = `0 of ${config.samples}`;
+  $('geometry').textContent = 'Building it';
   labels();
   try {
     worker = new Worker('./worker.js', { type: 'module' });
@@ -140,7 +139,7 @@ function render() {
       if (current !== revision) return;
       if (data.type === 'scene') {
         $('geometry').textContent =
-          `${titleCase(config.material)} · ${data.triangles ? data.triangles.toLocaleString() + ' triangles' : data.spheres + ' spheres'}`;
+          `${data.triangles ? data.triangles.toLocaleString() + ' triangles' : data.spheres + ' balls'}`;
       } else if (data.type === 'tile') {
         context.putImageData(
           new ImageData(new Uint8ClampedArray(data.pixels), data.width, data.count),
@@ -149,9 +148,9 @@ function render() {
         );
         $('progress').value = data.progress;
       } else if (data.type === 'pass') {
-        $('samples-label').textContent = `${data.samples} / ${config.samples} spp`;
+        $('samples-label').textContent = `${data.samples} of ${config.samples}`;
         $('status').textContent =
-          `Rendering · ${data.samples} samples · ${(data.milliseconds / 1000).toFixed(1)} s`;
+          `Drawing. ${(data.milliseconds / 1000).toFixed(0)} seconds so far.`;
       } else if (data.type === 'complete') {
         completed = {
           config: data.config,
@@ -164,18 +163,18 @@ function render() {
         for (const id of ['png', 'report', 'linear', 'inspect']) $(id).disabled = false;
         document.body.dataset.state = 'complete';
         $('status').textContent =
-          `Complete · ${(data.stats.milliseconds / 1000).toFixed(2)} s · ${config.acceleration === 'sah' ? '12-bin SAH' : config.acceleration === 'median' ? 'Median BVH' : 'Brute force'}`;
+          `Done in ${(data.stats.milliseconds / 1000).toFixed(1)} seconds.`;
         $('diagnostic-state').textContent =
-          `${config.width} × ${config.height} · ${config.samples} samples / pixel · seed ${config.seed}`;
+          `${config.width} by ${config.height} dots, ${config.samples} rays each. Hits found by ${FINDERS[config.acceleration].toLowerCase()}.`;
         for (const [label, value] of [
-          ['Wall time', `${(data.stats.milliseconds / 1000).toFixed(3)} s`],
-          ['BVH build', `${data.stats.buildMs.toFixed(2)} ms`],
-          ['Primary rays', data.stats.primaryRays.toLocaleString()],
-          ['Path rays', data.stats.tracedRays.toLocaleString()],
-          ['Shadow rays', data.stats.shadowRays.toLocaleString()],
-          ['Primitive tests', data.stats.primitiveTests.toLocaleString()],
-          ['Bounds tests', data.stats.boxTests.toLocaleString()],
-          ['Tree nodes / depth', `${data.stats.nodes} / ${data.stats.depth}`],
+          ['Time', `${(data.stats.milliseconds / 1000).toFixed(3)} s`],
+          ['Sorting shapes into boxes', `${data.stats.buildMs.toFixed(2)} ms`],
+          ['Rays from the camera', data.stats.primaryRays.toLocaleString()],
+          ['Rays and their bounces', data.stats.tracedRays.toLocaleString()],
+          ['Looks towards the lamp', data.stats.shadowRays.toLocaleString()],
+          ['Shapes checked', data.stats.primitiveTests.toLocaleString()],
+          ['Boxes checked', data.stats.boxTests.toLocaleString()],
+          ['Boxes, and how deep', `${data.stats.nodes}, ${data.stats.depth} deep`],
         ]) {
           const item = document.createElement('div'),
             dt = document.createElement('dt'),
@@ -187,7 +186,7 @@ function render() {
         }
       } else if (data.type === 'error') invalidate(data.message);
     };
-    worker.onerror = (event) => invalidate(`Renderer failed: ${event.message}`);
+    worker.onerror = (event) => invalidate(`It broke: ${event.message}`);
     worker.postMessage(config);
   } catch (error) {
     invalidate(error.message);
@@ -266,15 +265,13 @@ $('compare').onclick = () => {
   $('compare').disabled = true;
   $('comparison-export').disabled = true;
   $('comparison-results').replaceChildren();
-  $('comparison-status').textContent = 'Measuring 32 × 24 px · 2 samples · same seed and scene';
+  $('comparison-status').textContent = 'Racing';
   compareWorker.onmessage = ({ data }) => {
     if (ticket !== revision) return;
     if (data.type === 'result') {
       const row = document.createElement('tr');
       for (const value of [
-        data.result.config.acceleration === 'sah'
-          ? '12-bin SAH'
-          : titleCase(data.result.config.acceleration),
+        FINDERS[data.result.config.acceleration],
         `${data.result.stats.milliseconds.toFixed(1)} ms`,
         data.result.stats.primitiveTests.toLocaleString(),
       ]) {
@@ -298,8 +295,8 @@ $('compare').onclick = () => {
         };
         $('comparison-export').disabled = false;
         $('comparison-status').textContent = data.equal
-          ? 'Exact match · linear RGB and display hashes agree across all three methods'
-          : 'Mismatch detected · inspect exported results';
+          ? 'All three pictures came out exactly the same.'
+          : 'The pictures came out different. Save the race to see where.';
       }
     }
   };
@@ -307,7 +304,7 @@ $('compare').onclick = () => {
     compareWorker?.terminate();
     compareWorker = null;
     $('compare').disabled = false;
-    $('comparison-status').textContent = `Comparison failed: ${event.message}`;
+    $('comparison-status').textContent = `The race broke: ${event.message}`;
   };
   compareWorker.postMessage(snapshot);
 };
@@ -340,9 +337,9 @@ $('import').onchange = async (event) => {
     if (ticket !== importRevision) return;
     config = next;
     syncForm();
-    invalidate('Scene imported · render to calculate the frame');
+    invalidate('Settings opened. Draw it to see.');
   } catch (error) {
-    if (ticket === importRevision) $('status').textContent = `Import failed: ${error.message}`;
+    if (ticket === importRevision) $('status').textContent = `Couldn’t open that: ${error.message}`;
   }
 };
 document.querySelectorAll('[data-scene]').forEach((button) =>
@@ -367,7 +364,7 @@ $('reset').onclick = () => {
   importRevision++;
   config = { ...DEFAULTS };
   syncForm();
-  invalidate('Default scene restored · render to update the frame');
+  invalidate('Back to the start. Draw it to see.');
 };
 for (const name of ['settings', 'metrics']) {
   $(name + '-open').onclick = () => $(name + '-panel').showModal();
@@ -378,7 +375,7 @@ function inspectPixel() {
   if (!completed || $('inspect').getAttribute('aria-pressed') !== 'true') return;
   const { x, y } = inspectPoint,
     zoom = $('pixel-zoom').getContext('2d');
-  zoom.fillStyle = '#201c19';
+  zoom.fillStyle = '#ddd6da';
   zoom.fillRect(0, 0, 90, 90);
   zoom.imageSmoothingEnabled = false;
   zoom.drawImage(canvas, x - 4, y - 4, 9, 9, 0, 0, 90, 90);
@@ -389,7 +386,7 @@ function inspectPixel() {
     ...completed.linear.subarray((y * canvas.width + x) * 3, (y * canvas.width + x) * 3 + 3),
   ].map((value) => (value / completed.config.samples).toFixed(3));
   $('pixel-readout').textContent =
-    `${x}, ${y}\nsRGB ${rgb[0]} / ${rgb[1]} / ${rgb[2]}\nLinear ${linear.join(' / ')}`;
+    `Dot ${x}, ${y}\nOn screen ${rgb.slice(0, 3).join(', ')}\nLight ${linear.join(', ')}`;
 }
 $('inspect').onclick = () => {
   if (!completed) return;

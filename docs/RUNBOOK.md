@@ -12,9 +12,9 @@ python scripts/oracle.py
 node scripts/benchmark.mjs
 ```
 
-Open `http://127.0.0.1:8893/`. The default Trefoil frame is 640×480 at 16 samples; it can take tens of seconds on a laptop CPU. Stop interrupts immediately by terminating the worker. Lower dimensions/samples through Camera & light for quick iterations. A stopped frame deliberately cannot be exported as a completed image or report.
+Open `http://127.0.0.1:8893/`. The default knot is 640×480 at 16 samples; it can take tens of seconds on a laptop CPU. Stop interrupts immediately by terminating the worker. Lower dimensions/samples through "Camera and lamp" for quick iterations. A stopped frame deliberately cannot be exported as a completed image or report.
 
-The independent oracle writes its generated input under ignored `runtime/` and its compact result under `evidence/`. The benchmark writes a source-hash-bound report to `evidence/measurements.json`. Timings vary by CPU, runtime and background activity; compare raw samples rather than treating saved medians as a universal target.
+The independent oracle writes its generated input under ignored `runtime/` and its compact result under `evidence/`. The benchmark writes a report to `evidence/measurements.json`. Timings vary by CPU, runtime and background activity; compare raw samples rather than treating saved medians as a universal target.
 
 To regenerate the four thumbnails:
 
